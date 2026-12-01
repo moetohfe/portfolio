@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Princess Tower, Dubai Marina: illustrative 3D reconstruction (HQ)</title>
+<meta name="description" content="An illustrative, approximate 3D reconstruction of Princess Tower, built from photographs. Not an official model.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
+<style>
+  :root { --ink:#f3efe7; --dim:#b9bfd0; --gold:#e9c98f; --line:rgba(235,215,170,.28); --glass:rgba(8,12,24,.62);
+          --font: Jost, "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: #0a1020; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  .ui { position: fixed; z-index: 10; pointer-events: none; }
+  .ui > * { pointer-events: auto; }
+  #title { top: max(18px, env(safe-area-inset-top)); left: 20px; text-shadow: 0 1px 14px rgba(0,0,0,.45); pointer-events: none; }
+  #title h1 { margin: 0; font-weight: 300; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: .22em; text-transform: uppercase; }
+  #title p { margin: 6px 0 0; font-weight: 400; font-size: 13px; letter-spacing: .06em; color: var(--dim); }
+  #tools { top: max(18px, env(safe-area-inset-top)); right: 18px; display: flex; gap: 8px; }
+  .chip, .seg button {
+    font: 500 13px/1 var(--font); letter-spacing: .05em; color: var(--ink); background: var(--glass);
+    border: 1px solid var(--line); border-radius: 999px; padding: 10px 15px; cursor: pointer;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .2s, border-color .2s, color .2s;
+  }
+  .chip[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+  .chip:hover, .seg button:hover { background: rgba(30,38,64,.7); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  #dock { left: 50%; transform: translateX(-50%); bottom: max(20px, env(safe-area-inset-bottom)); display: grid; gap: 12px; justify-items: center; width: min(560px, calc(100vw - 32px)); }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .seg button[aria-pressed="true"] { background: rgba(233,201,143,.18); border-color: var(--gold); color: #fff; }
+  .time { width: 100%; padding: 12px 18px 10px; background: var(--glass); border: 1px solid var(--line); border-radius: 16px;
+          backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .time .names { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .time .names button { font: 500 12px var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); background: none; border: 0; padding: 4px 2px; cursor: pointer; }
+  .time .names button[aria-pressed="true"] { color: var(--gold); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; margin: 0; }
+  input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #8fc1ee, #ffc58a 36%, #b77ab5 66%, #26336a); }
+  input[type=range]::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #8fc1ee, #ffc58a 36%, #b77ab5 66%, #26336a); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7.5px; border-radius: 50%; background: #fff; border: 2px solid var(--gold); box-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--gold); }
+  #stats { bottom: 14px; right: 14px; font: 400 11px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--dim); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; white-space: pre; display: none; }
+  #stats.on { display: block; }
+  @media (max-width: 700px) {
+    #title { left: 16px; } #title h1 { font-size: 17px; letter-spacing: .16em; } #title p { font-size: 11.5px; margin-top: 4px; }
+    #tools { right: 12px; top: max(14px, env(safe-area-inset-top)); } .chip { padding: 8px 11px; font-size: 12px; }
+    #dock { bottom: calc(112px + env(safe-area-inset-bottom)); }
+    .chip, .seg button { padding: 9px 12px; font-size: 12.5px; }
+    #stats { bottom: auto; top: 76px; right: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .chip, .seg button { transition: none; } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Princess Tower 3D viewer"></div>
+
+<div id="title" class="ui">
+  <h1>Princess Tower</h1>
+  <p>Dubai Marina &middot; 414 m to tip &middot; 101 floors</p>
+</div>
+
+<div id="tools" class="ui">
+  <button class="chip" id="ctx" type="button" aria-pressed="true" title="Generic low massing around the tower. Not real buildings.">Generic context</button>
+</div>
+
+<div id="dock" class="ui">
+  <div class="seg" role="group" aria-label="Camera views">
+    <button type="button" data-view="overview" aria-pressed="true">Overview</button>
+    <button type="button" data-view="crown" aria-pressed="false">Crown</button>
+    <button type="button" data-view="street" aria-pressed="false">Street</button>
+    <button type="button" data-view="aerial" aria-pressed="false">Aerial</button>
+  </div>
+  <div class="time">
+    <div class="names" role="group" aria-label="Time of day presets">
+      <button type="button" data-time="day" aria-pressed="false">Day</button>
+      <button type="button" data-time="golden" aria-pressed="true">Golden hour</button>
+      <button type="button" data-time="dusk" aria-pressed="false">Dusk</button>
+      <button type="button" data-time="night" aria-pressed="false">Night</button>
+    </div>
+    <input id="time" type="range" min="0" max="1000" value="333" aria-label="Time of day" aria-valuetext="Golden hour">
+  </div>
+</div>
+
+<div id="stats" class="ui" aria-hidden="true"></div>
+<noscript><p style="position:fixed;top:50%;left:0;right:0;text-align:center;color:#fff">This viewer needs JavaScript and WebGL.</p></noscript>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+<script type="module">
+import { createTowerHQ, VIEWS } from './viewer.js';
+
+const q = new URLSearchParams(location.search);
+const stage = document.getElementById('stage');
+const slider = document.getElementById('time');
+const startTime = q.get('time') || 'golden';
+const names = { day: 0, golden: 1 / 3, dusk: 2 / 3, night: 1 };
+const labelFor = (v) => (v < 1 / 6 ? 'Day' : v < 0.5 ? 'Golden hour' : v < 5 / 6 ? 'Dusk' : 'Night');
+
+const api = createTowerHQ(stage, {
+  quality: q.get('q') || 'auto',
+  time: startTime,
+  view: q.get('view') || 'overview',
+  adaptive: q.get('adaptive') !== '0',
+  autoRotate: q.get('rotate') !== '0',
+  onReady: (a) => { document.documentElement.dataset.ready = '1'; },
+});
+window.__hq = api;
+
+function syncTimeUi(v) {
+  slider.value = Math.round(v * 1000);
+  const nm = labelFor(v);
+  slider.setAttribute('aria-valuetext', nm);
+  document.querySelectorAll('[data-time]').forEach((b) => {
+    const t = names[b.dataset.time];
+    b.setAttribute('aria-pressed', String(Math.abs(t - v) < 1 / 6 - 1e-6 && labelFor(v).toLowerCase().startsWith(b.textContent.toLowerCase().slice(0, 3))));
+  });
+}
+syncTimeUi(typeof startTime === 'string' && startTime in names ? names[startTime] : Number(startTime) || 0);
+
+slider.addEventListener('input', () => { const v = slider.value / 1000; api.setTime(v); syncTimeUi(v); });
+let slideRaf = 0;
+document.querySelectorAll('[data-time]').forEach((b) => b.addEventListener('click', () => {
+  const target = names[b.dataset.time]; const from = api.getTime();
+  api.setTime(b.dataset.time, { animate: true });
+  cancelAnimationFrame(slideRaf);
+  if (api.reducedMotion) { syncTimeUi(target); return; }
+  const t0 = performance.now();
+  const tick = (now) => {
+    const u = Math.min(1, (now - t0) / 1400), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    syncTimeUi(from + (target - from) * e);
+    if (u < 1) slideRaf = requestAnimationFrame(tick);
+  };
+  slideRaf = requestAnimationFrame(tick);
+}));
+function setViewUi(name) { document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === name))); }
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { api.goTo(b.dataset.view); setViewUi(b.dataset.view); }));
+setViewUi(q.get('view') || 'overview');
+const ctx = document.getElementById('ctx');
+ctx.addEventListener('click', () => { const on = ctx.getAttribute('aria-pressed') !== 'true'; ctx.setAttribute('aria-pressed', String(on)); api.setContext(on); });
+
+const stats = document.getElementById('stats');
+let statsTimer = 0;
+function toggleStats(on) {
+  stats.classList.toggle('on', on); clearInterval(statsTimer);
+  if (on) statsTimer = setInterval(() => {
+    const s = api.getStats();
+    stats.textContent = `tier ${s.tier}  dpr ${s.pixelRatio}\ndraw calls ${s.drawCalls}\ntriangles ${s.triangles}\nframe ${s.frameAvgMs} ms`;
+  }, 500);
+}
+if (q.get('stats') === '1') toggleStats(true);
+addEventListener('keydown', (e) => { if (e.key === 'i' || e.key === 'I') toggleStats(!stats.classList.contains('on')); });
+</script>
+</body>
+</html>

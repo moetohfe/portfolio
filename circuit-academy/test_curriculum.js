@@ -1,0 +1,93 @@
+// Solves each lesson's intended answer with the real engine and confirms the step checks accept it
+// (and that the untouched starting circuit does NOT already pass the quantitative steps).
+global.window = {}; require('./curriculum.js'); const ENG = require('./engine.js');
+const { LESSONS } = window.CURRICULUM;
+const L = (x0, y0, x1, y1, v) => [{ t: 'V', x1: x0, y1: y1 - 100, x2: x0, y2: y0 + 100, v }, { t: 'W', x1: x0, y1: y0 + 100, x2: x0, y2: y0 }, { t: 'W', x1: x0, y1: y1, x2: x0, y2: y1 - 100 }, { t: 'G', x1: x0, y1: y1 }];
+function ctx(comps, S = {}) {
+  const pre = { R: 'R', V: 'B', D: 'LED', C: 'C', L: 'L', S: 'S' }, cnt = {}, nm = new Map();
+  comps.forEach(c => { if (pre[c.t]) { cnt[c.t] = (cnt[c.t] || 0) + 1; nm.set(pre[c.t] + cnt[c.t], c); } });
+  return { S: Object.assign({ ui: {}, probeA: null, probeB: null }, S), all: t => comps.filter(c => c.t === t), first: t => comps.find(c => c.t === t), I: c => Math.abs(c.I || 0), V: c => Math.abs(c.V || 0), byName: n => nm.get(n), selT: () => S.selT || null };
+}
+function sim(comps, secs = 0.05, dt = 0.001) { ENG.build(comps); ENG.reset(comps); for (let t = 0; t < secs; t += dt) ENG.step(dt); return comps; }
+const lesson = id => LESSONS.find(l => l.id === id);
+let fails = 0; const ok = (name, v) => { console.log(v ? 'PASS' : 'FAIL', name); if (!v) fails++; };
+const mod = (parts, f) => { const p = JSON.parse(JSON.stringify(parts)); f(p); return p; };
+const Rs = p => p.filter(c => c.t === 'R');
+
+let l = lesson('ohms-law'), base = l.start(L);
+ok('ohms: start fails step 3', !l.steps[2].check(ctx(sim(JSON.parse(JSON.stringify(base))))));
+ok('ohms: 3k passes step 3', l.steps[2].check(ctx(sim(mod(base, p => Rs(p)[0].v = 3000)))));
+l = lesson('series'); base = l.start(L);
+ok('series: start fails step 2', !l.steps[1].check(ctx(sim(JSON.parse(JSON.stringify(base))))));
+ok('series: R1=1k passes step 2', l.steps[1].check(ctx(sim(mod(base, p => Rs(p)[0].v = 1000)))));
+ok('series: R1=2k passes step 3', l.steps[2].check(ctx(sim(mod(base, p => Rs(p)[0].v = 2000)))));
+l = lesson('divider'); base = l.start(L);
+const div = (a, b, B = base) => [...JSON.parse(JSON.stringify(B)), { t: 'R', x1: 700, y1: 220, x2: 700, y2: 380, v: a }, { t: 'R', x1: 700, y1: 380, x2: 700, y2: 540, v: b }];
+ok('divider: open rails fail step 1', !l.steps[0].check(ctx(sim(JSON.parse(JSON.stringify(base))))));
+ok('divider: 1.7k/3.3k passes 1,2', l.steps[0].check(ctx(sim(div(1700, 3300)))) && l.steps[1].check(ctx(sim(div(1700, 3300)))));
+ok('divider: 1.7k/3.3k fails 3 (current)', !l.steps[2].check(ctx(sim(div(1700, 3300)))));
+ok('divider: 17k/33k passes 3', l.steps[2].check(ctx(sim(div(17000, 33000)))));
+ok('divider: 3.3k/1.7k (inverted) fails 2', !l.steps[1].check(ctx(sim(div(3300, 1700)))));
+l = lesson('led-resistor'); base = l.start(L);
+ok('led: closing switch burns it', l.steps[0].check(ctx(sim(mod(base, p => p.find(c => c.t === 'S').on = true), 0.01))));
+const ledFix = [...L(340, 220, 340, 540, 9), { t: 'W', x1: 340, y1: 220, x2: 480, y2: 220 }, { t: 'S', x1: 480, y1: 220, x2: 580, y2: 220, on: true }, { t: 'R', x1: 580, y1: 220, x2: 760, y2: 220, v: 400 }, { t: 'D', x1: 760, y1: 220, x2: 760, y2: 300, color: 'blue' }, { t: 'W', x1: 760, y1: 300, x2: 760, y2: 540 }, { t: 'W', x1: 760, y1: 540, x2: 340, y2: 540 }];
+ok('led: 400 Ω fix passes step 2', l.steps[1].check(ctx(sim(ledFix))));
+l = lesson('parallel'); base = l.start(L);
+ok('parallel: start fails step 2', !l.steps[1].check(ctx(sim(JSON.parse(JSON.stringify(base))))));
+ok('parallel: R3=100 passes step 2', l.steps[1].check(ctx(sim(mod(base, p => Rs(p)[2].v = 100)))));
+ok('parallel: start fails step 3', !l.steps[2].check(ctx(sim(JSON.parse(JSON.stringify(base))))));
+ok('parallel: R1=50 passes step 3', l.steps[2].check(ctx(sim(mod(base, p => { Rs(p)[2].v = 100; Rs(p)[0].v = 50; })))));
+l = lesson('switching'); base = l.start(L);
+const two = on => mod(base, p => { p.find(c => c.t === 'S').on = on; const bw = p.findIndex(c => c.t === 'W' && c.x1 === 820 && c.y1 === 540); p.splice(bw, 1, { t: 'W', x1: 820, y1: 540, x2: 560, y2: 540 }, { t: 'W', x1: 560, y1: 540, x2: 340, y2: 540 }); p.push({ t: 'W', x1: 560, y1: 220, x2: 560, y2: 300 }, { t: 'R', x1: 560, y1: 300, x2: 560, y2: 400, v: 330 }, { t: 'D', x1: 560, y1: 400, x2: 560, y2: 480, color: 'green' }, { t: 'W', x1: 560, y1: 480, x2: 560, y2: 540 }); });
+// branch from the node after R1 (680,220) – the lab's normalize() splits wires at T-junctions; here 680,220 is already an endpoint
+ok('switching: two LEDs glow', l.steps[1].check(ctx(sim(two(true)))));
+ok('switching: both dark when open', l.steps[2].check(ctx(sim(two(false)))));
+l = lesson('rc'); base = l.start(L);
+const rc = mod(base, p => p.find(c => c.t === 'S').on = true);
+ok('rc: 63% after ~1.1 s', l.steps[1].check(ctx(sim(rc, 1.1, 0.001))));
+ok('rc: 5k halves tau', l.steps[2].check(ctx(mod(base, p => Rs(p)[0].v = 5000))));
+l = lesson('inductor'); base = l.start(L);
+ok('inductor: 45 mA after 30 ms', l.steps[1].check(ctx(sim(mod(base, p => p.find(c => c.t === 'S').on = true), 0.03, 0.00002))));
+ok('inductor: L=0.5 gives 5 ms', l.steps[2].check(ctx(mod(base, p => p.find(c => c.t === 'L').v = 0.5))));
+l = lesson('indicator'); base = l.start(L);
+const ind = r => [...JSON.parse(JSON.stringify(base)), { t: 'R', x1: 700, y1: 220, x2: 700, y2: 380, v: r }, { t: 'D', x1: 700, y1: 380, x2: 700, y2: 540, color: 'green' }];
+const c560 = sim(ind(560)); console.log('   green LED with 560 Ω:', (Math.abs(c560.find(c => c.t === 'D').I) * 1000).toFixed(2), 'mA');
+ok('indicator: 560 Ω passes step 2', l.steps[1].check(ctx(c560)));
+ok('indicator: 560 Ω passes step 3 (R selected)', l.steps[2].check(ctx(c560, { selT: 'R' })));
+ok('indicator: 100 Ω fails step 2', !l.steps[1].check(ctx(sim(ind(100)))));
+l = lesson('reference'); base = l.start(L);
+ok('reference: 3.9k/1.5k passes 1, fails 2', l.steps[0].check(ctx(sim(div(3900, 1500, base)))) && !l.steps[1].check(ctx(sim(div(3900, 1500, base)))));
+ok('reference: 39k/15k passes 3', l.steps[2].check(ctx(sim(div(39000, 15000, base)))));
+ok('reference: 26k/10k passes 2, fails 3 (not E12)', l.steps[1].check(ctx(sim(div(26000, 10000, base)))) && !l.steps[2].check(ctx(sim(div(26000, 10000, base)))));
+
+l = lesson('kcl'); base = l.start(L);
+ok('kcl: start fails step 2', !l.steps[1].check(ctx(sim(JSON.parse(JSON.stringify(base))))));
+ok('kcl: R3=1k passes step 2', l.steps[1].check(ctx(sim(mod(base, p => Rs(p)[2].v = 1000)))));
+ok('kcl: R3=1k alone fails step 3', !l.steps[2].check(ctx(sim(mod(base, p => Rs(p)[2].v = 1000)))));
+ok('kcl: R1=250 passes step 3', l.steps[2].check(ctx(sim(mod(base, p => { Rs(p)[2].v = 1000; Rs(p)[0].v = 250; })))));
+l = lesson('power'); base = l.start(L);
+ok('power: start fails step 2', !l.steps[1].check(ctx(sim(JSON.parse(JSON.stringify(base))))));
+ok('power: 680 passes step 2', l.steps[1].check(ctx(sim(mod(base, p => Rs(p)[0].v = 680)))));
+ok('power: 2k fails step 2 (current too low)', !l.steps[1].check(ctx(sim(mod(base, p => Rs(p)[0].v = 2000)))));
+const pw2 = mod(base, p => { Rs(p)[0].v = 470; const i = p.findIndex(c => c.t === 'W' && c.x1 === 760 && c.y1 === 220); p.splice(i, 1, { t: 'R', x1: 760, y1: 220, x2: 760, y2: 540, v: 470 }); });
+ok('power: 2×470 passes step 3', l.steps[2].check(ctx(sim(pw2))));
+ok('power: single 680 fails step 3', !l.steps[2].check(ctx(sim(mod(base, p => Rs(p)[0].v = 680)))));
+l = lesson('series-batteries'); base = l.start(L);
+ok('series-batteries: one cell, LED dark', !l.steps[1].check(ctx(sim(JSON.parse(JSON.stringify(base))))));
+const sb = (a, b) => [...JSON.parse(JSON.stringify(base)), { t: 'V', x1: a, y1: 220, x2: b, y2: 220, v: 1.5 }];
+const fwd = sim(sb(480, 560)), rev = sim(sb(560, 480));
+const lit = cs => Math.abs(cs.find(c => c.t === 'D').I) * 1000;
+console.log('   LED with cell 480→560:', lit(fwd).toFixed(2), 'mA; reversed:', lit(rev).toFixed(2), 'mA');
+ok('series-batteries: correctly oriented second cell passes step 2', l.steps[1].check(ctx(fwd)) || l.steps[1].check(ctx(rev)));
+ok('series-batteries: the other orientation stays dark', !(l.steps[1].check(ctx(fwd)) && l.steps[1].check(ctx(rev))));
+l = lesson('rc-discharge'); base = l.start(L);
+const dc = mod(base, p => p.find(c => c.t === 'S').on = true);
+ENG.build(dc); ENG.reset(dc); for (let t = 0; t < 0.2; t += 0.001) ENG.step(0.001);
+ok('rc-discharge: charges above 8 V', l.steps[0].check(ctx(dc)));
+dc.find(c => c.t === 'S').on = false; ENG.build(dc); for (let t = 0; t < 1.2; t += 0.001) ENG.step(0.001);
+console.log('   Vc after 1.2 s of discharge:', dc.find(c => c.t === 'C').V.toFixed(2), 'V');
+ok('rc-discharge: drains below 3.4 V', l.steps[1].check(ctx(dc)));
+ok('rc-discharge: R2=30k passes step 3', l.steps[2].check(ctx(mod(base, p => Rs(p)[1].v = 30000))));
+ok('rc-discharge: start fails step 3', !l.steps[2].check(ctx(JSON.parse(JSON.stringify(base)))));
+LESSONS.forEach(x => x.quiz.forEach((q, i) => { if (!(q.a >= 0 && q.a < q.o.length)) { console.log('FAIL quiz', x.id, i); fails++; } }));
+console.log(fails ? fails + ' FAILED' : 'ALL CURRICULUM CHECKS PASS', '·', LESSONS.length, 'lessons');

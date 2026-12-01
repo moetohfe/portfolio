@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>compare render (QA helper)</title>
+<style>html,body{margin:0;background:#fff}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+// Orthographic front view matched to marina.webp (679 x 940): 1 photo pixel = M_PER_PX metres.
+// Only the tower is rendered (no ground, water, sky or context). In "sil" mode every material is flat black on white.
+import * as THREE from 'three';
+import { buildTowerHQ, PHOTO, M_PER_PX } from './tower-hq.js';
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode') || 'sil';
+const tier = q.get('tier') || 'high';
+const W = PHOTO.width, Hh = PHOTO.height;
+const renderer = new THREE.WebGLRenderer({ antialias: mode !== 'sil', preserveDrawingBuffer: true, alpha: false });
+renderer.setPixelRatio(1);
+renderer.setSize(W, Hh);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const t = buildTowerHQ({ tier });
+scene.add(t.group);
+const left = (0 - PHOTO.axisX) * M_PER_PX, right = (W - PHOTO.axisX) * M_PER_PX;
+const top = PHOTO.baseY * M_PER_PX, bottom = (PHOTO.baseY - Hh) * M_PER_PX;
+const cam = new THREE.OrthographicCamera(left, right, top, bottom, 1, 2000);
+cam.position.set(0, 0, 800); cam.lookAt(0, 0, 0);
+if (mode === 'sil') {
+  scene.background = new THREE.Color(0xffffff);
+  scene.overrideMaterial = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+} else {
+  scene.background = new THREE.Color(0x9ab6d6);
+  scene.add(new THREE.HemisphereLight(0xdfeaff, 0x8a7a66, 1.2));
+  const d = new THREE.DirectionalLight(0xfff0dd, 2.4); d.position.set(-200, 300, 400); scene.add(d);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+}
+renderer.render(scene, cam);
+window.__done = true;
+window.__stats = t.stats;
+</script>

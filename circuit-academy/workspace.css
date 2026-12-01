@@ -1,0 +1,175 @@
+/* =====================================================================
+   Circuit Academy · Lab workspace v3
+   One system for the lab: header → canvas → learning path → telemetry, with a docked inspector.
+   Tokens extend style3d.css / academy.css; light (ivory) and dark share every rule below.
+   ===================================================================== */
+:root{
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;
+  --rad-s:6px;--rad-m:8px;--rad-l:10px;
+  --ic-s:15px;--ic-m:17px;
+  --fs-meta:11px;--fs-label:10.5px;--fs-body:12.5px;--fs-title:13.5px;
+  --t-fast:.12s;--t-med:.22s;
+  --hair:var(--line);--hair2:var(--line2);
+  --sh-pop:0 12px 32px -12px rgba(40,32,18,.28),0 2px 6px rgba(40,32,18,.08);
+  --accent:var(--cyan);--accent-soft:var(--cyan-soft);
+}
+html[data-theme="dark"]{--sh-pop:0 16px 40px -14px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.35)}
+
+/* ---------- header ---------- */
+.tb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--s3);height:52px;padding:0 var(--s3) 0 var(--s4);background:rgba(var(--bg-rgb),.94)}
+.tb-l,.tb-r{display:flex;align-items:center;gap:var(--s2);min-width:0}
+.tb-r{justify-content:flex-end}
+.tb-c{display:flex;align-items:center;gap:var(--s2)}
+.tb .brand{border:none;margin:0;padding:0 2px 0 0;gap:9px;flex:none}
+.tb .brand .mark{width:26px;height:26px;flex:none;display:block}
+.tb .brand b{font-size:14px;font-weight:750;letter-spacing:-.01em;font-stretch:100%}
+.crumbsep{color:var(--text3);font-weight:300;font-size:18px;flex:none}
+.crumb{font-size:var(--fs-title);font-weight:600;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:300px}
+.tb .devtag{height:20px;font-size:10.5px;padding:0 8px;flex:none}
+.tb .proxy{display:none}
+/* File menu */
+.fmenu{position:relative}
+.ib.fbtn{gap:6px;padding:0 10px 0 9px;height:34px;color:var(--text);font-size:12.5px;box-shadow:inset 0 0 0 1px var(--hair2);background:var(--surface)}
+.ib.fbtn .chev{width:13px;height:13px;color:var(--text3);transition:transform var(--t-med) var(--ease)}
+.ib.fbtn.on .chev{transform:rotate(180deg)}
+.ib.fbtn.on{background:var(--surface2)}
+.fpop{position:absolute;left:0;top:calc(100% + 6px);z-index:60;width:264px;padding:5px;border-radius:var(--rad-l);background:var(--surface);border:1px solid var(--hair2);box-shadow:var(--sh-pop);animation:popIn var(--t-fast) var(--ease)}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}}
+.fpop .mi{display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 10px;border-radius:var(--rad-m);font-size:var(--fs-body);font-weight:500;color:var(--text);text-align:left}
+.fpop .mi svg{width:var(--ic-s);height:var(--ic-s);color:var(--text2);flex:none}
+.fpop .mi span{flex:1}
+.fpop .mi kbd{font-family:var(--mono);font-size:10px;color:var(--text3);background:none;border:none;padding:0}
+.fpop .mi:hover,.fpop .mi:focus-visible{background:var(--surface2);outline:none}
+.fpop .msep{display:block;height:1px;background:var(--hair);margin:4px 6px}
+/* simulation transport */
+.transport{display:flex;align-items:center;gap:2px;height:36px;padding:0 3px;border-radius:var(--rad-l);background:var(--surface);box-shadow:inset 0 0 0 1px var(--hair2)}
+.transport .ib{height:30px;min-width:30px;padding:0;border-radius:var(--rad-s)}
+.transport .ib svg{width:16px;height:16px}
+.transport #bPlay{color:var(--text)}
+.transport .tdiv{width:1px;height:18px;background:var(--hair2);margin:0 4px}
+.transport .sel{height:28px;border:none;background:transparent;font-size:12px;font-weight:600;color:var(--text);padding:0 4px;max-width:none;cursor:pointer}
+.transport .sel:hover{background:var(--surface2);border-radius:var(--rad-s)}
+.transport .status{height:28px;border:none;background:transparent;padding:0 8px 0 6px;font-size:11.5px;gap:7px;border-radius:var(--rad-s)}
+.transport .status b{min-width:52px;font-variant-numeric:tabular-nums}
+.tb-r .grp{border:none;padding:0;gap:2px}
+.tb-r .modprog{margin:0;height:32px}
+.tb-r .clock{margin-left:var(--s1)}
+
+/* ---------- canvas ---------- */
+.viewsw{position:absolute;top:12px;right:12px;z-index:6;padding:3px;border-radius:var(--rad-l);background:rgba(var(--card-rgb),.94);border:1px solid var(--hair2);box-shadow:var(--sh1);backdrop-filter:blur(8px)}
+.viewsw button{height:26px;padding:0 10px;font-size:11.5px;border-radius:var(--rad-s)}
+.viewsw button.on{background:var(--ink);color:var(--on-ink);box-shadow:none}
+.chipbar{right:300px}
+/* canvas tool palette */
+.pill{bottom:12px;height:42px;padding:4px;gap:1px;border-radius:12px;background:rgba(var(--card-rgb),.97);border:1px solid var(--hair2);box-shadow:var(--sh-pop)}
+.pill .ib{height:32px;min-width:32px;padding:0;border-radius:var(--rad-m);color:var(--text2)}
+.pill .ib svg{width:16px;height:16px}
+.pill .ib:hover:not(:disabled){background:var(--surface2);color:var(--text)}
+.pill .ib.on{background:var(--ink);color:var(--on-ink);box-shadow:none}
+.pill .ib:disabled{opacity:.3}
+.pill .sep{height:18px;margin:0 5px;background:var(--hair2)}
+/* component tags (replace the large floating cards) */
+.annot path{stroke:var(--text2);stroke-width:1;stroke-dasharray:none;opacity:.45}
+.annot .cl{width:auto;display:flex;align-items:center;gap:7px;padding:4px 9px 4px 5px;border-radius:var(--rad-m);background:rgba(var(--card-rgb),.96);border:1px solid var(--hair2);box-shadow:var(--sh1);backdrop-filter:blur(6px);white-space:nowrap;flex-wrap:wrap;max-width:260px;transition:opacity var(--t-med),border-color var(--t-fast),box-shadow var(--t-fast)}
+.annot .cl .ti{width:20px;height:20px;border-radius:var(--rad-s);display:grid;place-items:center;background:var(--surface2);flex:none}
+.annot .cl .ti svg{width:13px;height:13px;stroke:var(--text2)}
+.annot .cl b{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0;font-stretch:100%;color:var(--text);display:inline;line-height:1}
+.annot .cl .tv{font-family:var(--mono);font-size:11px;color:var(--text2);font-variant-numeric:tabular-nums;grid-column:auto;margin:0;line-height:1}
+.annot .cl .tl{font-family:var(--mono);font-size:11px;color:var(--text);font-variant-numeric:tabular-nums;padding-left:7px;border-left:1px solid var(--hair2);grid-column:auto;margin:0;line-height:1}
+.annot .cl .tl.ok{color:var(--ok-t)}.annot .cl .tl.bad{color:var(--err-t)}
+.annot .cl .td{flex-basis:100%;white-space:normal;font-size:11.5px;line-height:1.4;color:var(--text2);padding:5px 2px 2px 27px;margin:0;grid-column:auto}
+.annot .cl .td em{font-family:var(--font);font-style:normal;font-weight:650;color:var(--text);background:none;padding:0}
+.annot .cl:hover{border-color:var(--text3)}
+.annot .cl.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--sh1)}
+.annot .dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--text);box-shadow:0 0 0 2px rgb(var(--card-rgb))}
+.annot .dot::after{display:none}
+.annot .dot.cur{background:var(--accent);box-shadow:0 0 0 2px rgb(var(--card-rgb)),0 0 0 5px var(--accent-soft)}
+
+/* ---------- learning path ---------- */
+.lstrip{display:block;padding:10px 14px 12px;background:var(--surface);border-top:1px solid var(--hair2);gap:0}
+.lstrip.hide{margin-bottom:-118px}
+.lp-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;height:24px}
+.lp-h b{font-size:12px;font-weight:700;color:var(--text)}
+.lp-h #lpPos{font-size:var(--fs-meta);color:var(--text3);font-variant-numeric:tabular-nums}
+.lp-sp{flex:1}
+.lstrip .nav{width:26px;height:26px;border-radius:var(--rad-s);border:1px solid var(--hair2);background:var(--surface);display:grid;place-items:center;color:var(--text2)}
+.lstrip .nav svg{width:14px;height:14px}
+.lstrip .sc{gap:8px;padding:2px 1px 3px;scroll-snap-type:x proximity;scroll-padding:0 2px}
+.lcard{width:236px;height:60px;grid-template-columns:22px 40px minmax(0,1fr);gap:9px;padding:0 12px 0 9px;border:1px solid var(--hair2);border-radius:var(--rad-l);background:var(--bg0);scroll-snap-align:start;overflow:hidden;transition:border-color var(--t-fast),background var(--t-fast)}
+.lcard:hover{transform:none;box-shadow:none;border-color:var(--text3);background:var(--surface)}
+.lcard img{width:40px;height:32px;filter:drop-shadow(0 2px 3px rgba(40,32,18,.2))}
+.lcard:hover img{transform:none}
+.lcard .noimg{width:40px}
+.lcard .lnum{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text2);box-shadow:inset 0 0 0 1px var(--hair2)}
+.lcard .lnum svg{width:12px;height:12px}
+.lcard.done .lnum{background:var(--hot);color:#fff;box-shadow:none}
+.lcard.done::after{display:none}
+.lcard .lt{min-width:0}
+.lcard b{font-size:12.5px;font-weight:650;letter-spacing:-.005em;font-stretch:100%;line-height:1.25;-webkit-line-clamp:1;color:var(--text)}
+.lcard small{font-size:var(--fs-meta);font-weight:500;margin-top:3px;font-variant-numeric:tabular-nums}
+.lcard small em{font-style:normal;font-weight:700;color:var(--tc)}
+.lcard .lpb{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent}
+.lcard .lpb u{display:block;height:100%;background:var(--tc);opacity:.85}
+.lcard.on{border:1px solid var(--tc);background:var(--surface);box-shadow:inset 3px 0 0 var(--tc)}
+.lcard.on .lnum{color:#fff;background:var(--tc);box-shadow:none}
+.lcard.done.on .lnum{background:var(--tc)}
+
+/* ---------- telemetry ---------- */
+.simbar{height:50px;gap:0;padding:0 8px 0 10px;border-top:1px solid var(--hair2)}
+.simbar>#bPlay2{margin-right:8px}
+.simbar .timeline{height:34px;margin-right:6px;border-radius:var(--rad-m);border-color:var(--hair2)}
+.simbar .timeline span{top:3px;left:9px;font-size:9.5px;font-weight:650;letter-spacing:.07em}
+.simbar .met{min-width:96px;height:34px;padding:0 14px;border-left:1px solid var(--hair);gap:2px}
+.simbar .met span{font-size:9.5px;font-weight:650;letter-spacing:.08em;color:var(--text3)}
+.simbar .met b{font-size:13.5px;font-weight:600;line-height:1.1}
+.simbar #mWw b{display:inline-flex;align-items:center;gap:6px}
+.simbar #mWw.warn b::before,.simbar #mWw.bad b::before{content:"!";width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-family:var(--font);font-size:10px;font-weight:800;color:#fff;background:var(--amber)}
+.simbar #mWw.bad b::before{background:var(--red)}
+.simbar #mWw.warn b{color:var(--warn-t)}.simbar #mWw.bad b{color:var(--err-t)}
+.simbar #bDrawer{margin-left:10px;height:34px;padding:0 12px;gap:7px;color:var(--text);box-shadow:inset 0 0 0 1px var(--hair2);background:var(--surface)}
+.simbar #bDrawer .albl{font-size:12.5px;font-weight:600}
+.simbar #bDrawer.on{background:var(--ink);color:var(--on-ink);box-shadow:none}
+
+/* ---------- docked panel tabs ---------- */
+.ptabs{padding:10px 10px 10px 12px;gap:8px;border-bottom:1px solid var(--hair2)}
+.tabseg{flex:1;display:flex;gap:2px;padding:3px;border-radius:var(--rad-l);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--hair)}
+.ptabs .tabseg button.t{height:30px;border-radius:var(--rad-m);font-size:12px;font-weight:600;color:var(--text2);gap:6px;transition:background var(--t-fast),color var(--t-fast)}
+.ptabs .tabseg button.t svg{width:14px;height:14px;flex:none}
+.ptabs .tabseg button.t::after{display:none}
+.ptabs .tabseg button.t:hover{color:var(--text)}
+.ptabs .tabseg button.t.on{background:var(--surface);color:var(--text);box-shadow:var(--sh1),inset 0 0 0 1px var(--hair2)}
+.ptabs .tabseg button.t.on svg{color:var(--accent)}
+.ptabs .tabseg .bd{min-width:16px;height:16px;border-radius:8px;font-size:9.5px;background:var(--accent);color:#fff;padding:0 4px;display:grid;place-items:center}
+.ptabs .tabseg .bd[hidden]{display:none!important}
+.pane{animation:paneIn var(--t-med) var(--ease)}
+@keyframes paneIn{from{opacity:0;transform:translateY(3px)}}
+
+/* ---------- library: calmer tiles (the full description is in each tile's tooltip) ---------- */
+#lib .tile .ds{display:none}
+#lib .tile{padding:6px 6px 9px}#lib .tile img{height:50px}#lib .tile .nm{font-size:12.5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1500px){.tb .devtag{display:none}}
+@media (max-width:1360px){.crumb{max-width:180px}.transport .status #stTxt{display:none}.simbar .met{min-width:84px;padding:0 10px}}
+@media (max-width:1200px){.crumbsep,.crumb{display:none}.ib.fbtn span{display:none}.simbar .met:nth-of-type(4){display:none}}
+@media (max-width:900px){
+  .tb{display:flex;overflow-x:auto}.tb-l,.tb-c,.tb-r{flex:none}
+  .viewsw{top:auto;bottom:64px;right:8px}.chipbar{right:12px}
+  .simbar{overflow-x:auto}.simbar .met{flex:none}
+  .lcard{width:200px}
+}
+@media (prefers-reduced-motion:reduce){.pane,.fpop{animation:none}}
+.ptabs .tabseg button.t{font-stretch:100%;letter-spacing:0;text-transform:none;border-radius:var(--rad-m)}
+@media (min-width:1280px){.tb-r .modprog{display:flex}}
+@media (min-width:1280px) and (max-width:1440px){.tb-r .modprog .pb{display:none}}
+.lcard small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1100px){
+  .chipbar{display:none}
+  .viewsw button{padding:0 7px}
+  .pill #pAssemble,.pill #bCamReset{display:none}
+  .lcard{width:210px}
+}
+@media (max-width:1280px){:root{--props:316px}}
+@media (max-width:1100px){:root{--lib:188px;--props:288px}#lib .tile img{height:42px}}
+.ptabs .tabseg button.t span{white-space:nowrap}
+@media (max-width:1100px){.ptabs .tabseg button.t svg{display:none}.ptabs .tabseg button.t{gap:4px;font-size:11.5px}}

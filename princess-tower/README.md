@@ -1,6 +1,6 @@
-> This folder is the built English version of the site (static files, open `index.html`). The full source, build tools and test reports are kept in the project workspace.
-
 # Princess Tower, Dubai Marina
+
+**Status: in progress.** The English site runs and has been tested in desktop Chrome with software rendering. It is not finished: there is no real phone or GPU test yet, and the creator portrait is waiting on a photograph. Hosted at https://moetohfe.github.io/portfolio/princess-tower/.
 
 An independent architectural experience about the real Princess Tower, a 414 m residential tower in Dubai Marina. I designed and built it on my own as a portfolio piece.
 
@@ -13,12 +13,12 @@ It is not affiliated with Tameer, the architect, or any resident. It has no list
 - **3D reconstruction.** A Three.js model built as real geometry (floors, balconies, mullions, a ribbed dome and spire), with generated-sky reflections, soft shadows and day, dusk and night lighting. It is labelled an illustrative reconstruction, not an official model.
 - **Architecture and location.** A fact sheet where every line links to its source, a construction timeline (2005 proposed, 2006 construction began, 2012 completed) and Dubai Marina location facts.
 - **Photograph gallery.** A 3D carousel where four of the six photographs are cut into depth layers that move with the pointer. Real photographs and the one illustrative image are labelled differently.
-- **Creator ending.** A closing credit in the style of an architectural film.
-- **English and Arabic.** The Arabic build has right-to-left layout. It stays unpublished until the text is reviewed.
+- **Creator ending.** A closing credit in the style of an architectural film. The 3D portrait is not built yet.
+- **English and Arabic.** An Arabic build with right-to-left layout exists, but its text is not reviewed yet, so the Arabic files are not in this repository.
 
 ## Verified facts used
 
-Height 414 m to the tip (413.4 m architectural), 101 floors above ground plus 6 basement levels, 763 apartments (per the architect), highest occupied floor 356.9 m, completed 2012. Sources are linked in the site's credits. See `site/data/facts.json`.
+Height 414 m to the tip (413.4 m architectural), 101 floors above ground plus 6 basement levels, 763 apartments (per the architect), highest occupied floor 356.9 m, completed 2012. Sources are linked in the site's credits. See `data/facts.json`.
 
 ## Honest limits
 
@@ -31,18 +31,32 @@ Height 414 m to the tip (413.4 m architectural), 101 floors above ground plus 6 
 ## Structure
 
 ```
-site/
-  src/            page template
-  css/ js/        styles and scripts (intro.* is the approved intro, left untouched)
-  model-hq/       Three.js tower viewer and world
-  i18n/ data/     English and Arabic strings, facts and credits
-  tools/build.py  builds the public (English) and review (Arabic) versions
-qa/               test scripts and reports
-intro-a/ intro-b/ intro-b2/   the intro concepts, kept for reference
+index.html          built page, served by GitHub Pages
+src/page.html       page template the build fills in
+css/                intro.css is the approved intro and is left untouched; site, gallery, creator styles
+js/                 intro, boot, stage, gallery, lightbox, creator, handoff
+img/                photographs and gallery depth layers (webp)
+data/               facts.json, credits.json, crown-line.json
+i18n/en.json        English strings
+model-hq/           Three.js tower (tower-hq.js), scene (world.js), viewer, vendored three r187
+                    index.html here is the standalone 3D viewer
+                    NOTES.md, compare.py, qa.py: how the model was fitted and checked
+tools/              build.py, make_layers.py (depth layers), make_og.py (social image)
+qa/                 check scripts and the last QA reports
+docs/               PLAN.md, STATUS.md
 ```
 
-Build: `python3 site/tools/build.py --public` writes `site/dist-public/`. Static files only, no analytics, no cookies, no backend.
+## Build and test
 
-## Credits
+```bash
+python3 tools/build.py --public     # rewrites index.html and dist-public/ from the files above
+python3 -m http.server 8000         # then open http://localhost:8000
+```
 
-Photographs: photographer not stated. Three.js is MIT licensed (`site/model-hq/vendor/LICENSE-three.txt`).
+The build needs only Python 3. The Arabic review build (`--review`) needs `i18n/ar.json`, which is not published, so it will not run from this repository. `make_layers.py` and `make_og.py` need Pillow. The QA scripts in `qa/` need Playwright, Google Chrome and `npm install` for axe-core. `qa/REPORT.md` is the last run, and it listed 6 checker false failures that are still open.
+
+I checked that `tools/build.py --public` on this folder reproduces the hosted `index.html` byte for byte.
+
+## Credits and license
+
+Photograph credits and sources are in `data/credits.json` and the page footer. Three.js is MIT licensed (`model-hq/vendor/LICENSE-three.txt`). I have not chosen a license for this project, and the photographs belong to their owners, so no LICENSE file is included.

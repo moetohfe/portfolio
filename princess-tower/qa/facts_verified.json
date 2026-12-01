@@ -1,0 +1,239 @@
+{
+ "checked": "2026-11-30 by QA with WebFetch",
+ "sources": {
+  "kone": "https://www.kone.in/news-and-references/references/princess-tower.aspx",
+  "museum": "https://www.skyscraper.org/supertall/building/princess-tower/",
+  "ctbuh": "https://www.skyscrapercenter.com/building/princess-tower/206",
+  "guinness": "https://www.guinnessworldrecords.com/news/2012/5/princess-tower-in-dubai-named-tallest-residential-building-42171",
+  "architect": "https://www.saffarinidxb.com/en/projects/details.aspx?projectid=6"
+ },
+ "allowed_numbers": [
+  "414",
+  "413.4",
+  "101",
+  "6",
+  "763",
+  "356.9",
+  "2012",
+  "170000",
+  "171175",
+  "2005",
+  "2006",
+  "2015",
+  "1",
+  "2",
+  "3",
+  "10",
+  "760"
+ ],
+ "facts": {
+  "height 414 m": {
+   "status": "verified",
+   "match": [
+    "414"
+   ],
+   "note": "Museum: 414m. CTBUH: height to tip 414 m. KONE: 414 m",
+   "urls": [
+    "https://www.skyscraper.org/supertall/building/princess-tower/",
+    "https://www.skyscrapercenter.com/building/princess-tower/206",
+    "https://www.kone.in/news-and-references/references/princess-tower.aspx"
+   ]
+  },
+  "architectural height 413.4 m": {
+   "status": "verified",
+   "match": [
+    "413.4"
+   ],
+   "note": "CTBUH 413.4 m and Guinness 413.4 m. Museum and KONE give 414 only, so the page must keep both numbers with the note",
+   "urls": [
+    "https://www.skyscrapercenter.com/building/princess-tower/206",
+    "https://www.guinnessworldrecords.com/news/2012/5/princess-tower-in-dubai-named-tallest-residential-building-42171"
+   ]
+  },
+  "101 floors above ground": {
+   "status": "verified",
+   "match": [
+    "101"
+   ],
+   "note": "KONE, Museum, CTBUH, Guinness all say 101",
+   "urls": [
+    "https://www.kone.in/news-and-references/references/princess-tower.aspx",
+    "https://www.skyscrapercenter.com/building/princess-tower/206"
+   ]
+  },
+  "6 basement levels": {
+   "status": "verified",
+   "match": [
+    "basement"
+   ],
+   "note": "KONE '101 + 6 basement floors'; CTBUH below ground 6; architect page '(6B+G+100)'. Museum silent",
+   "urls": [
+    "https://www.kone.in/news-and-references/references/princess-tower.aspx",
+    "https://www.skyscrapercenter.com/building/princess-tower/206",
+    "https://www.saffarinidxb.com/en/projects/details.aspx?projectid=6"
+   ]
+  },
+  "763 apartments": {
+   "status": "verified",
+   "match": [
+    "763"
+   ],
+   "note": "Architect page '763 residential apartments'; CTBUH 763; Museum 'more than 760'",
+   "urls": [
+    "https://www.saffarinidxb.com/en/projects/details.aspx?projectid=6",
+    "https://www.skyscrapercenter.com/building/princess-tower/206"
+   ]
+  },
+  "highest occupied floor 356.9 m": {
+   "status": "verified",
+   "match": [
+    "356.9"
+   ],
+   "note": "Architect page and CTBUH both 356.9 m (1,171 ft)",
+   "urls": [
+    "https://www.saffarinidxb.com/en/projects/details.aspx?projectid=6",
+    "https://www.skyscrapercenter.com/building/princess-tower/206"
+   ]
+  },
+  "completed 2012": {
+   "status": "verified",
+   "match": [
+    "2012"
+   ],
+   "note": "KONE, Museum, CTBUH, Guinness (article dated 24 May 2012)",
+   "urls": [
+    "https://www.kone.in/news-and-references/references/princess-tower.aspx",
+    "https://www.skyscraper.org/supertall/building/princess-tower/"
+   ]
+  },
+  "area about 170,000 m2": {
+   "status": "conflicting",
+   "match": [
+    "170,000",
+    "170000"
+   ],
+   "note": "KONE 170,000 sqm; Museum 171,175 m2; CTBUH 171,175 m2. Show both as planned",
+   "urls": [
+    "https://www.kone.in/news-and-references/references/princess-tower.aspx",
+    "https://www.skyscraper.org/supertall/building/princess-tower/",
+    "https://www.skyscrapercenter.com/building/princess-tower/206"
+   ]
+  },
+  "area 171,175 m2": {
+   "status": "verified",
+   "match": [
+    "171,175",
+    "171175"
+   ],
+   "note": "Museum and CTBUH both 171,175 m2",
+   "urls": [
+    "https://www.skyscraper.org/supertall/building/princess-tower/",
+    "https://www.skyscrapercenter.com/building/princess-tower/206"
+   ]
+  },
+  "architect Eng. Adnan Saffarini Office": {
+   "status": "verified",
+   "match": [
+    "Saffarini"
+   ],
+   "note": "KONE 'Eng. Adnan Saffarini Office'; CTBUH and Museum 'Eng. Adnan Saffarini'",
+   "urls": [
+    "https://www.kone.in/news-and-references/references/princess-tower.aspx"
+   ]
+  },
+  "developer Tameer Holding Investment LLC": {
+   "status": "conflicting",
+   "match": [
+    "Tameer"
+   ],
+   "note": "KONE: Tameer Holding Investment LLC. Museum and CTBUH: Tameer Holding Investment plus Gemstone Development. Architect page: M/s TAMEER Investment. Site shows Tameer LLC with a note about the Museum wording",
+   "urls": [
+    "https://www.kone.in/news-and-references/references/princess-tower.aspx",
+    "https://www.skyscraper.org/supertall/building/princess-tower/",
+    "https://www.skyscrapercenter.com/building/princess-tower/206"
+   ]
+  },
+  "proposed 2005": {
+   "status": "verified",
+   "match": [
+    "2005"
+   ],
+   "note": "CTBUH construction schedule 2005 Proposed; Museum Proposed 2005",
+   "urls": [
+    "https://www.skyscrapercenter.com/building/princess-tower/206",
+    "https://www.skyscraper.org/supertall/building/princess-tower/"
+   ]
+  },
+  "construction began 2006": {
+   "status": "conflicting",
+   "match": [
+    "2006"
+   ],
+   "note": "CTBUH and Museum both say 2006 construction start. Guinness (2012) says construction started in 2005. Site uses 2006, which two of the four named sources support",
+   "urls": [
+    "https://www.skyscrapercenter.com/building/princess-tower/206",
+    "https://www.skyscraper.org/supertall/building/princess-tower/",
+    "https://www.guinnessworldrecords.com/news/2012/5/princess-tower-in-dubai-named-tallest-residential-building-42171"
+   ]
+  },
+  "tallest all-residential building 2012 to 2015": {
+   "status": "unverified in the four named sources (Wikipedia only)",
+   "match": [
+    "2015"
+   ],
+   "note": "Plan says 2012 to 2015. CTBUH says it was the tallest all-residential tower at completion in 2012 and gives no end year. Only Wikipedia gives 2015. Of the four named sources none supports 2015",
+   "urls": [
+    "https://www.skyscrapercenter.com/building/princess-tower/206",
+    "https://en.wikipedia.org/wiki/Princess_Tower"
+   ]
+  },
+  "EXTRA: address Al Sufouh Road, Dubai Marina": {
+   "status": "verified",
+   "match": [],
+   "note": "CTBUH lists 'Al Sufouh Road, Dubai Marina'. Not in PLAN.md fact table",
+   "urls": [
+    "https://www.skyscrapercenter.com/building/princess-tower/206"
+   ]
+  },
+  "EXTRA: coordinates 25.089 N, 55.147 E": {
+   "status": "verified",
+   "match": [],
+   "note": "latlong.net gives 25.088713, 55.146679, which rounds to the page figures. The site labels them approximate and from a geocoder. Not in PLAN.md",
+   "urls": [
+    "https://www.latlong.net/place/princess-tower-dubai-marina-dubai-united-arab-emirates-22819.html"
+   ]
+  },
+  "EXTRA: Dubai Marina about 3 km of shoreline": {
+   "status": "verified",
+   "match": [],
+   "note": "Archnet: 'carved into the desert along a 3 kilometre stretch of the Arabian Gulf shoreline'. Not in PLAN.md",
+   "urls": [
+    "https://archnet.org/sites/6694"
+   ]
+  },
+  "EXTRA: planners Emaar Properties and HOK": {
+   "status": "verified",
+   "match": [],
+   "note": "Archnet Associated Names lists both as architect/planner. Not in PLAN.md",
+   "urls": [
+    "https://archnet.org/sites/6694"
+   ]
+  },
+  "EXTRA: tallest residential building 2012 to 2015": {
+   "status": "verified (outside the four named sources)",
+   "match": [],
+   "note": "Wikipedia: tallest residential building in the world until 2015, overtaken by 432 Park Avenue. CTBUH confirms the 2012 title only. PLAN.md lists the fact but not Wikipedia as a source",
+   "urls": [
+    "https://en.wikipedia.org/wiki/Princess_Tower"
+   ]
+  },
+  "EXTRA: one of several supertall towers in the Marina": {
+   "status": "verified",
+   "match": [],
+   "note": "Museum: 'belongs to a group of towers', 'several sibling towers in Dubai Marina'. No neighbour is named, so the page names none",
+   "urls": [
+    "https://www.skyscraper.org/supertall/building/princess-tower/"
+   ]
+  }
+ }
+}

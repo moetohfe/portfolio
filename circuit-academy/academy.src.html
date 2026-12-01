@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuit Academy · learn electronics by building in 3D</title>
+<meta name="description" content="Learn electronics by building real circuits on a 3D board: guided lessons checked by a live simulation, an AI tutor that reads your circuit, quizzes and progress tracking. By Mohammad Tohfe.">
+<script>try{if(localStorage.getItem('ca-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>/*STYLE*/</style>
+<style>/*ASTYLE*/</style>
+<style>/*WSTYLE*/</style>
+</head>
+<body>
+<nav class="rail" aria-label="Main navigation">
+  <div class="logo2" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2865B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+  <a href="#home" data-r="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span class="lb">Home</span></a>
+  <a href="#learn" data-r="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg><span class="lb">Learn</span></a>
+  <a href="#lab" data-r="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7 15h10"/></svg><span class="lb">Lab</span></a>
+  <a href="#studio" data-r="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 5l-3 14"/></svg><span class="lb">Studio</span></a>
+  <a href="#challenges" data-r="challenges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="lb">Challenges</span></a>
+  <a href="#tools" data-r="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg><span class="lb">Tools</span></a>
+  <a href="#progress" data-r="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span class="lb">Progress</span></a>
+  <button class="srch" id="bSearch" aria-label="Search (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lb">Search</span></button>
+  <div class="sp"></div>
+  <button class="themebtn" id="bTheme" aria-label="Switch light or dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lb" id="themeLb">Dark mode</span></button>
+  <a href="#preferences" data-r="preferences"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lb">Settings</span></a>
+  <div class="who" id="who" title="Your profile" style="position:relative">?<span class="sync" id="sync"></span></div>
+</nav>
+<div id="page" class="page" hidden></div>
+<header class="tb" role="toolbar" aria-label="Main toolbar">
+  <div class="tb-l">
+    <a class="brand" href="#home" aria-label="Circuit Academy home"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="var(--ink)"/><path d="M6 16.5h4l2-6 3.2 9 2-5.5H22" fill="none" stroke="var(--on-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="14" r="1.7" fill="#2BA57E"/></svg><b>Circuit Academy</b></a>
+    <span class="crumbsep" aria-hidden="true">/</span><span class="crumb" id="crumb">Free lab</span>
+    <span class="devtag" title="Circuit Academy is still being built: new lessons and features are on the way">In development</span>
+  </div>
+  <div class="tb-c">
+    <div class="fmenu"><button class="ib fbtn" id="bFile" aria-haspopup="menu" aria-expanded="false" data-tip="File, sharing and examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>File</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="fpop" id="fpop" role="menu" aria-label="File" hidden>
+        <button class="mi" role="menuitem" id="bNew" data-tip="New circuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></svg><span>New circuit</span></button>
+        <button class="mi" role="menuitem" id="bOpen" data-tip="Open circuit file (Ctrl+O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1"/><path d="M3 7v11a2 2 0 0 0 2 2h13l3-8H7l-3 8"/></svg><span>Open file…</span><kbd>Ctrl O</kbd></button>
+        <button class="mi" role="menuitem" id="bSave" data-tip="Save circuit file (Ctrl+S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg><span>Download circuit file</span><kbd>Ctrl S</kbd></button>
+        <i class="msep"></i>
+        <button class="mi" role="menuitem" id="bShare" data-tip="Copy a share link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copy share link</span></button>
+        <button class="mi" role="menuitem" id="bShot" data-tip="Export screenshot (PNG)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l2-2h4l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Export screenshot (PNG)</span></button>
+        <i class="msep"></i>
+        <button class="mi" role="menuitem" id="bEx" data-tip="Example circuits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl-t">Examples</span><span>Example circuits…</span></button>
+      </div>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="proxy" hidden><button class="ib" id="bUndo" data-tip="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button><button class="ib" id="bRedo" data-tip="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button></div>
+    <div class="transport" role="group" aria-label="Simulation">
+      <button class="ib" id="bPlay" data-tip="Pause / run (Space)"></button>
+      <button class="ib" id="bStep" data-tip="Advance one frame while paused (.)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7z"/><rect x="16" y="5" width="3" height="14" rx="1"/></svg></button>
+      <button class="ib" id="bReset" data-tip="Restart simulation at t = 0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+      <span class="tdiv"></span>
+      <select class="sel" id="speed" aria-label="Simulation speed"><option value="1">1× real time</option><option value="0.1">0.1×</option><option value="0.01">0.01×</option><option value="0.001">0.001×</option></select>
+      <span class="tdiv"></span>
+      <div class="status run" id="status"><i></i><span id="stTxt">Running</span><b id="stT">0 s</b></div>
+    </div>
+  </div>
+  <div class="tb-r">
+    <div class="modprog" id="modprog" title="Progress in this track"></div>
+    <div class="grp">
+      <div style="position:relative"><button class="ib" id="bFx" data-tip="View &amp; effects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lbl-t">View</span></button><div class="menu" id="fxMenu" hidden></div></div>
+      <button class="ib" id="bKeys" data-tip="Keyboard shortcuts (?)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h0M10 10h0M14 10h0M18 10h0M7 14h10"/></svg></button>
+    </div>
+    <div class="clock" id="clock" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="ws" id="ws">
+  <aside class="panel" id="lib" aria-label="Component library">
+    <div class="ph">Components<button class="ib" id="bLibX" data-tip="Collapse library" style="height:26px;min-width:26px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button></div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search components" aria-label="Search components"></label>
+    <div class="tool-row"><button id="tSel" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3v16l4.5-4.5 3 7 2.6-1.1-3-6.9H18z"/></svg>Select</button><button id="tProbe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M4 20l3-3"/></svg>Measure</button></div>
+    <div class="pscroll" id="tiles"></div>
+    <div class="libfoot">Drag a part onto the board, or click it and drag between two grid points.</div>
+  </aside>
+
+  <section class="center">
+    <div class="stage" id="stage">
+      <canvas id="gl" tabindex="0" aria-label="3D circuit board"></canvas>
+      <div class="ov" id="labels"></div>
+      <div class="chipbar" id="chips"></div>
+      <div class="seg viewsw" id="views" role="group" aria-label="Camera presets">
+    <button data-view="top" data-tip="Top-down editing view (1)">Top</button><button data-view="iso" data-tip="Isometric (2)">3D</button><button data-view="front" data-tip="Front (3)">Front</button><button data-view="side" data-tip="Side (4)">Side</button><button data-view="under" data-tip="Flip to the underside (5)">Under</button>
+  </div>
+      <div class="camhud"><div class="box">
+        <button class="ib" id="bFit" data-tip="Fit circuit (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button class="ib" id="bCenter" data-tip="Center on selection (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+        <button class="ib" id="bCamReset" data-tip="Reset camera (0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></button>
+        <button class="ib" id="bZin" data-tip="Zoom in (+)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="ib" id="bZout" data-tip="Zoom out (−)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+      </div></div>
+      <div class="legend" id="legend"><h6>Wire voltage<span id="lgMax"></span></h6><div class="bar"></div><div class="ticks"><span id="lgMin">−</span><span>0 V</span><span id="lgHi">+</span></div>
+        <div class="row"><i style="background:#F0A020"></i>Moving dots = current (+ → −)</div><div class="row"><i style="background:#7A5FC0"></i>Violet loops = magnetic field</div><div class="row"><i style="background:#2865B8"></i>Blue ring = capacitor charge</div></div>
+      <div class="mini" id="mini" aria-label="Minimap: click to move the camera"><canvas width="392" height="272"></canvas><span>Overview</span></div>
+      <div class="probe" id="probe" hidden></div>
+      <div class="tip3" id="tip3" hidden></div>
+      <div class="empty" id="empty" hidden><div class="card"><svg width="54" height="54" viewBox="0 0 54 54"><rect width="54" height="54" rx="14" fill="rgba(40,101,184,0.102)"/><path d="M29 11 17 30h9l-2 13 13-19h-9z" fill="#2865B8"/></svg><h3>Empty board</h3><p>Drag a component from the library onto the board, or open a ready-made circuit.</p><button class="ib primary" id="bEmptyEx" style="height:36px;padding:0 16px">Browse examples</button></div></div>
+      <div class="intro" id="intro" hidden>
+        <div><b>Orbit</b>Drag empty board</div><div><b>Pan</b>Right-drag or Shift-drag</div><div><b>Zoom</b>Mouse wheel</div><div><b>Build</b>Drag parts in from the left</div>
+        <button class="ib primary" id="bIntro" style="height:32px;padding:0 14px">Got it</button>
+      </div>
+      <div class="toast" id="toast"></div>
+      <div class="loading" id="loading"><div class="in">
+        <svg class="draw" width="220" height="90" viewBox="0 0 220 90" fill="none" stroke="#242424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="d1" d="M20 70V20h50"/><path class="d2" d="M70 20l5-8 10 16 10-16 10 16 10-16 5 8"/><path class="d3" d="M120 20h40v18"/><path class="d4" d="M150 38h20M154 44h12"/><path class="d5" d="M160 44v26H20"/><circle class="d6" cx="20" cy="45" r="9"/><path class="d6" d="M16 45h8M20 41v8"/>
+        </svg>
+        <div class="lt">PREPARING THE 3D WORKSPACE</div><div id="loadMsg" class="lm">Lighting the studio…</div></div></div>
+    </div>
+    <div class="drawer closed" id="drawer"><div class="grip" id="grip" title="Drag to resize"></div>
+      <div class="dwave"><div class="dhead"><span id="dTitle">Waveform</span><span class="lg" style="display:flex;gap:12px;text-transform:none;letter-spacing:0"><span><i style="display:inline-block;width:12px;height:3px;background:#2865B8;vertical-align:middle;margin-right:4px"></i>Voltage</span><span><i style="display:inline-block;width:12px;height:3px;background:#D98B45;vertical-align:middle;margin-right:4px"></i>Current</span></span></div><canvas id="bigScope"></canvas></div>
+      <div class="dlist" id="dlist"></div>
+    </div>
+    <div class="simbar" id="simbar">
+      <button class="ib" id="bPlay2" data-tip="Pause / run (Space)"></button>
+      <div class="timeline" title="Battery current over recent simulated time"><canvas id="tl" width="600" height="56"></canvas><span>Supply current</span></div>
+      <div class="met"><span>Sim time</span><b id="mT">0 s</b></div>
+      <div class="met"><span>Supply</span><b id="mI">0 A</b></div>
+      <div class="met"><span>Power</span><b id="mP">0 W</b></div>
+      <div class="met"><span>Max node</span><b id="mV">0 V</b></div>
+      <div class="met" id="mWw"><span>Warnings</span><b id="mW">0</b></div>
+      <button class="ib" id="bDrawer" data-tip="Waveforms &amp; warnings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg><span class="albl">Analysis</span></button>
+    </div>
+  </section>
+
+  <aside class="panel right" id="props" aria-label="Lesson, inspector and tutor">
+    <div class="ptabs" role="tablist"><div class="tabseg"><button class="t" role="tab" data-tab="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><span>Lesson</span><span class="bd" hidden></span></button><button class="t" role="tab" data-tab="insp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2M11 8v6M8 11h6"/></svg><span>Inspector</span><span class="bd" hidden></span></button><button class="t" role="tab" data-tab="tutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>AI tutor</span><span class="bd" hidden></span></button></div><button class="ib" id="bPropX" data-tip="Collapse panel" style="height:26px;min-width:26px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+    <span id="propTitle">Properties</span>
+    <div class="pane" id="paneLesson" role="tabpanel"><div class="lpane" id="lessonBody"></div></div>
+    <div class="pane" id="paneInsp" role="tabpanel" hidden><div class="pscroll" id="pbody" style="padding-top:12px"></div></div>
+    <div class="pane" id="paneTutor" role="tabpanel" hidden>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
+      <div class="composer"><textarea id="ask" rows="1" placeholder="Ask about your circuit…" aria-label="Ask the AI tutor"></textarea><button class="send" id="bSend" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div>
+    </div>
+  </aside>
+</main>
+<button class="ib" id="bLibO" data-tip="Show library" style="position:fixed;left:calc(var(--rail) + 6px);top:60px;z-index:40;background:var(--surface2)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+<button class="ib" id="bPropO" data-tip="Show side panel" style="position:fixed;right:6px;top:60px;z-index:40;background:var(--surface2)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+
+<script>/*THREE*/</script>
+<script>/*ENGINE*/</script>
+<script>/*SCENE*/</script>
+<script>/*APP*/</script>
+<script>/*CURR*/</script>
+<script>/*ACADEMY*/</script>
+<script>/*TOOLS*/</script>
+<script>/*ARDUINO*/</script>
+<script>/*SKETCHES*/</script>
+<script>/*STUDIO*/</script>
+</body>
+</html>

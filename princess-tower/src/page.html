@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:meta.title}}</title>
+<meta name="description" content="{{t:meta.description}}">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+{{robots}}
+{{social}}
+{{alternates}}
+<script src="{{base}}js/boot.js"></script>
+{{favicon}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{{fonts}}
+<link rel="stylesheet" href="{{base}}css/intro.css">
+<link rel="stylesheet" href="{{base}}css/site.css">
+<link rel="stylesheet" href="{{base}}css/gallery.css">
+<link rel="stylesheet" href="{{base}}css/creator.css">
+<link rel="stylesheet" href="{{base}}css/generated.css">
+{{extra_css}}
+{{importmap}}
+{{jsonld}}
+</head>
+<body>
+<a class="skip-link" href="#main">{{t:skip.content}}</a>
+<header class="hero" id="hero" data-base="{{base}}">
+  <div class="stage" id="stage">
+
+    <div class="lay" id="L1">
+      <img class="bd" id="bd1" src="{{base}}img/bd-night.webp" alt="">
+      <div class="frame">
+        <div class="cam" id="cam1">
+          <img class="ph" src="{{base}}img/night-g.webp" alt="{{t:intro.alt.night}}">
+          <div class="curtain" id="curtain"></div>
+          <div class="wclip" id="wc2"><img class="ph win2" id="w2img" src="{{base}}img/win2.webp" alt=""></div>
+          <div class="wclip" id="wc1"><img class="ph winb" id="wbimg" src="{{base}}img/winb.webp" alt=""><img class="ph" id="w1img" src="{{base}}img/win1.webp" alt=""></div>
+        </div>
+      </div>
+      <div class="plane" id="plane"><i></i></div>
+      <div class="focus" id="focus"></div>
+      <div class="mist" id="mist"></div>
+    </div>
+
+    <div class="lay" id="L2">
+      <img class="bd" src="{{base}}img/bd-crown.webp" alt="">
+      <div class="frame crown">
+        <div class="cam" id="cam2">
+          <img class="ph" src="{{base}}img/crown-g.webp" alt="{{t:intro.alt.crown}}">
+          <div class="rim" id="rim"></div>
+          <div class="sweepL" id="sweepL"></div>
+          <div class="glint" id="glint"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lay" id="L3">
+      <img class="bd" src="{{base}}img/bd-marina.webp" alt="">
+      <div class="frame marina">
+        <div class="cam" id="cam3">
+          <img class="ph" src="{{base}}img/marina-g.webp" alt="{{t:intro.alt.marina}}">
+        </div>
+      </div>
+    </div>
+
+    <div class="vig"></div>
+    <div class="foot-shade" id="foot"></div>
+    <div class="shade" id="shade"></div>
+    <div class="grain"></div>
+
+    <h1 class="title" id="title" aria-label="{{t:intro.title}}">{{title_lines}}</h1>
+    <p class="sub" id="sub">{{t:intro.sub}}</p>
+    <div class="cue" id="cue" aria-hidden="true">{{t:intro.cue}}<i></i></div>
+    <div class="brand" id="brand">{{t:intro.title}}</div>
+    <p class="cap" id="cap" data-c1="{{t:intro.cap1}}" data-c2="{{t:intro.cap2}}" data-c3="{{t:intro.cap3}}"></p>
+    <button class="skip" id="skip" type="button">{{t:intro.skip}}</button>
+    <button class="replay" id="replay" type="button">{{t:intro.replay}}</button>
+  </div>
+</header>
+
+<nav class="nav" id="nav" aria-label="{{t:nav.label}}">
+  <a class="nav-mark" href="#hero">{{t:nav.home}}</a>
+  <ul class="nav-links">
+    <li><a href="#tower">{{t:nav.tower}}</a></li>
+    <li><a href="#architecture">{{t:nav.architecture}}</a></li>
+    <li><a href="#location">{{t:nav.location}}</a></li>
+    <li><a href="#photographs">{{t:nav.photographs}}</a></li>
+  </ul>
+  {{switcher}}
+</nav>
+
+<main id="main" tabindex="-1">
+{{S:bridge}}
+{{S:viewer}}
+{{S:architecture}}
+{{S:location}}
+{{S:gallery}}
+{{S:creator}}
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p class="foot-a">{{t:footer.text}}</p><p class="foot-b">{{t:footer.note}}</p>{{S:credits}}</div>
+</footer>
+<div class="dip" id="dip"></div>
+{{lbtpl}}
+<script src="{{base}}js/intro.js"></script>
+<script type="module" src="{{base}}js/main.js"></script>
+</body>
+</html>

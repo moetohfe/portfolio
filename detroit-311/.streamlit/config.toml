@@ -1,0 +1,13 @@
+[theme]
+base = "dark"
+primaryColor = "#F6B53D"
+backgroundColor = "#0A0F1C"
+secondaryBackgroundColor = "#121A2D"
+textColor = "#E9EEF6"
+font = "sans serif"
+
+[server]
+enableStaticServing = true   # serves static/detroit_311_report.html at /app/static/...
+
+[browser]
+gatherUsageStats = false
