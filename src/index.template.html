@@ -209,6 +209,11 @@ section{padding:104px 0;position:relative}
 .pgal figure{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:var(--surface-2)}
 .pgal figure:first-child{grid-row:1/3}
 .pgal figure:first-child img{object-position:0% 50%}
+.pgal.shots{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;aspect-ratio:auto}
+.pgal.shots figure:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:1000/527}
+.pgal.shots figure:not(:first-child){aspect-ratio:1000/527}
+.pgal.shots figure:first-child img,.pgal.shots img{object-position:50% 0%}
+.ghlist{grid-template-columns:repeat(2,1fr)}@media(max-width:900px){.ghlist{grid-template-columns:1fr!important}}
 #p-tower .pgal figure:first-child img{object-position:50% 30%}
 #p-circuit .pgal figure:first-child img{object-position:62% 40%}#p-circuit .pgal figure:nth-child(3) img{object-position:0% 0%}
 .pgal img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -503,24 +508,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
     </article>
 
-    <article class="tile spot proj pop" id="p-paypal" data-cat="product software">
-      <div class="top"><div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></div><div class="tags"><span class="tag gold">Top 10%</span><span class="tag">Solo</span></div></div>
-      <h3>AI Invoice Dashboard &amp; Automation</h3>
-      <div class="tags"><span class="tag">Product engineering</span><span class="tag">Full stack</span></div>
-      <p>My PayPal Hackathon entry, built solo against the clock, finished in the top 10% of roughly 200,000 participants.</p>
-      <div class="flow"><span>Plain-language request</span><i>→</i><span>LLM</span><i>→</i><span>PayPal REST API</span><i>→</i><span>Invoice + reminders</span></div>
-      <ul><li>Python backend on the PayPal REST API that creates, sends and tracks invoices from a web dashboard</li><li>AI assistant that turns a plain-English request into a finished invoice and writes the reminder emails</li><li>Late-payment prediction that flags at-risk invoices and offers installment plans</li></ul>
-      <div class="foot"><a class="link" href="https://youtu.be/kmdIMZyIP9M" target="_blank" rel="noopener">Watch the demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <article class="tile spot proj wide flip pop" id="p-paypal" data-cat="product software">
+      <div class="txt">
+        <div class="top"><div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></div><div class="tags"><span class="tag gold">Top 10%</span><span class="tag live">Working prototype</span><span class="tag">Python · Flask</span><span class="tag">Hackathon</span><span class="tag">2026</span></div></div>
+        <h3>SmartInvoice AI, built for the PayPal AI Hackathon</h3>
+        <p>An independently developed Python/Flask dashboard and working prototype that I built on my own for the PayPal AI Hackathon. It is a dark invoicing workspace where a small business writes itemized invoices, tracks each one by status, sends PDFs and reminders, brands its documents and reviews its numbers, with an AI assistant on top.</p>
+        <div class="flow"><span>Create invoice</span><i>→</i><span>Track status</span><i>→</i><span>PDF and reminders</span><i>→</i><span>Analytics</span></div>
+        <ul>
+          <li>Itemized invoice builder with quantity, unit price, tax, discount and due date, plus a Smart Descriptions helper</li>
+          <li>Invoice list with search, status filters for overdue, due soon, pending and paid, and per-invoice actions for PDF, email, reminder and edit</li>
+          <li>Executive Analytics with invoiced value over time, a payment status breakdown and a month-over-month comparison</li>
+          <li>Branding Studio with a live invoice preview, and a Live AI Agent chat that answers questions about invoice activity without changing records</li>
+        </ul>
+        <p class="honest"><b>Honest about its limits:</b> payments in this prototype are simulated and labelled "demo paid", and demo payments are not counted as verified revenue. The AI agent uses OpenAI only when it is configured, and the built-in business insights work without a key. The screenshots are frames from my recorded demo. The source code is not public, and the demo video is unlisted.</p>
+        <div class="foot"><a class="link" href="https://youtu.be/kmdIMZyIP9M" target="_blank" rel="noopener">Watch the 3-minute demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="pgal shots">
+        <figure>SI_1<figcaption>Dashboard · from the demo</figcaption></figure>
+        <figure>SI_2<figcaption>Executive Analytics</figcaption></figure>
+        <figure>SI_3<figcaption>Live AI Agent</figcaption></figure>
+      </div>
     </article>
 
+    
 
 
-    <article class="tile spot proj pop" id="p-github" data-cat="software data">
-      <h3>Source code on GitHub</h3>
-      <p>Public repositories with READMEs, tests and honest limits.</p>
-      <ul style="list-style:none;padding:0;display:grid;gap:10px"><li><a href="https://github.com/moetohfe/pothole-vision" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">pothole-vision</a>: YOLO11 pothole segmentation, tracking and demo</li><li><a href="https://github.com/moetohfe/detroit-311-dashboard" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">detroit-311-dashboard</a>: pipeline, SQL and dashboard</li><li><a href="https://github.com/moetohfe/circuit-academy" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">circuit-academy</a>: simulator, course and Arduino sandbox</li><li><a href="https://github.com/moetohfe/Saiket_Data_Science_Internship" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">Saiket data science internship</a>: Telco customer churn analysis and prediction</li><li><a href="https://github.com/moetohfe/Datheon_Python_Programming_Internship" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">Datheon Python internship</a>: Hangman, file organizer, chatbot</li></ul>
-      <div class="foot"><a class="link" href="https://github.com/moetohfe" target="_blank" rel="noopener">All repositories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-    </article>
+
+    
 
     <article class="tile spot proj pop" data-cat="hackathon">
       <div class="top"><div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-35 12 12)"/><path d="M9.5 14.5l5-5M10.5 11.5l2 2M12 10l2 2"/></svg></div><div class="tags"><span class="tag live">In progress</span><span class="tag">Hackathon</span></div></div>
@@ -532,6 +546,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="top"><div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><div class="tags"><span class="tag live">In development</span><span class="tag">iOS</span></div></div>
       <h3>AI-Powered Mobile App</h3>
       <p>An AI-powered iOS app I'm building with hand-written code and AI-assisted tooling, aimed at an App Store release.</p>
+    </article>
+
+    <article class="tile spot proj pop" id="p-github" style="grid-column:1/-1" data-cat="software data">
+      <h3>Source code on GitHub</h3>
+      <p>Public repositories with READMEs, tests and honest limits.</p>
+      <ul class="ghlist" style="list-style:none;padding:0;display:grid;gap:10px"><li><a href="https://github.com/moetohfe/pothole-vision" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">pothole-vision</a>: YOLO11 pothole segmentation, tracking and demo</li><li><a href="https://github.com/moetohfe/detroit-311-dashboard" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">detroit-311-dashboard</a>: pipeline, SQL and dashboard</li><li><a href="https://github.com/moetohfe/circuit-academy" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">circuit-academy</a>: simulator, course and Arduino sandbox</li><li><a href="https://github.com/moetohfe/Saiket_Data_Science_Internship" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">Saiket data science internship</a>: Telco customer churn analysis and prediction</li><li><a href="https://github.com/moetohfe/Datheon_Python_Programming_Internship" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">Datheon Python internship</a>: Hangman, file organizer, chatbot</li></ul>
+      <div class="foot"><a class="link" href="https://github.com/moetohfe" target="_blank" rel="noopener">All repositories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
     </article>
   </div>
 </div></section>

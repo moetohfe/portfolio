@@ -25,6 +25,8 @@ pt = [img(f"pt{i}", alt) or "" for i, alt in ((1, "Princess Tower at night in Du
                                               (2, "The ribbed dome and spire at the crown of Princess Tower"),
                                               (3, "Princess Tower seen from Dubai Marina"))]
 ptm = img("pt-model", "The live 3D viewer showing the illustrative reconstruction of Princess Tower at golden hour") or ""
+si = [img(f"si{i}", alt) or "" for i, alt in ((1, "SmartInvoice AI dashboard showing the one-click control center and invoice totals"), (2, "SmartInvoice AI Executive Analytics with invoiced value over time and a payment status donut chart"), (3, "SmartInvoice AI Live AI Agent chat with quick prompts"))]
+src = src.replace("SI_1", si[0]).replace("SI_2", si[1]).replace("SI_3", si[2])
 src = src.replace("PTM", ptm).replace("PT_1", pt[0]).replace("PT_2", pt[1]).replace("PT_3", pt[2])
 src = src.replace("CIRCUIT_1", cir[0]).replace("CIRCUIT_2", cir[1]).replace("CIRCUIT_3", cir[2])
 src = src.replace("POTHOLE_1", pot[0]).replace("POTHOLE_2", pot[1]).replace("POTHOLE_3", pot[2])
