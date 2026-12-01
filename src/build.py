@@ -24,7 +24,8 @@ cir = [img(f"circuit{i}", alt) or "" for i, alt in ((1, "Circuit Academy lab: a 
 pt = [img(f"pt{i}", alt) or "" for i, alt in ((1, "Princess Tower at night in Dubai Marina"),
                                               (2, "The ribbed dome and spire at the crown of Princess Tower"),
                                               (3, "Princess Tower seen from Dubai Marina"))]
-src = src.replace("PT_1", pt[0]).replace("PT_2", pt[1]).replace("PT_3", pt[2])
+ptm = img("pt-model", "The live 3D viewer showing the illustrative reconstruction of Princess Tower at golden hour") or ""
+src = src.replace("PTM", ptm).replace("PT_1", pt[0]).replace("PT_2", pt[1]).replace("PT_3", pt[2])
 src = src.replace("CIRCUIT_1", cir[0]).replace("CIRCUIT_2", cir[1]).replace("CIRCUIT_3", cir[2])
 src = src.replace("POTHOLE_1", pot[0]).replace("POTHOLE_2", pot[1]).replace("POTHOLE_3", pot[2])
 out = src.replace("PHOTO_TAG", photo).replace("ROBOT_TAG", robot).replace("NFL_TEXT", nfl)

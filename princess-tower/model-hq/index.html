@@ -18,9 +18,9 @@
   #stage { position: fixed; inset: 0; }
   .ui { position: fixed; z-index: 10; pointer-events: none; }
   .ui > * { pointer-events: auto; }
-  #title { top: max(18px, env(safe-area-inset-top)); left: 20px; text-shadow: 0 1px 14px rgba(0,0,0,.45); pointer-events: none; }
+  #title { top: max(18px, env(safe-area-inset-top)); left: 20px; text-shadow: 0 1px 3px rgba(10,14,30,.7), 0 1px 18px rgba(10,14,30,.55); pointer-events: none; }
   #title h1 { margin: 0; font-weight: 300; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: .22em; text-transform: uppercase; }
-  #title p { margin: 6px 0 0; font-weight: 400; font-size: 13px; letter-spacing: .06em; color: var(--dim); }
+  #title p { margin: 6px 0 0; font-weight: 500; font-size: 13px; letter-spacing: .06em; color: var(--ink); text-shadow: 0 1px 3px rgba(10,14,30,.8), 0 0 16px rgba(10,14,30,.6); }
   #tools { top: max(18px, env(safe-area-inset-top)); right: 18px; display: flex; gap: 8px; }
   .chip, .seg button {
     font: 500 13px/1 var(--font); letter-spacing: .05em; color: var(--ink); background: var(--glass);
