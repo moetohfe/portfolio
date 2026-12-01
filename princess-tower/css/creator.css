@@ -1,0 +1,81 @@
+/* Closing credits. A pinned, scroll-driven reveal: the page goes near-black, the stage lights come up, the camera
+   approaches an empty niche, then three lines of type. Transform and opacity only while scrolling.
+   Default styles show the finished composition (no JavaScript, reduced motion). html.js:not(.calm) .creator.live turns on the scrubbing. */
+.creator{--cn:min(52svh,620px);--cw:calc(var(--cn)*.6818);position:relative;background:#000;color:var(--ink)}
+.cr-pin{position:relative;height:calc(100vh + 330vh);height:calc(100svh + 330svh)}
+.cr-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+html:not(.js) .cr-pin,html.calm .cr-pin{height:auto}
+html:not(.js) .cr-stage,html.calm .cr-stage{position:relative;height:100vh;height:100svh;min-height:600px}
+.cr-tone{position:absolute;inset:0;z-index:9;background:radial-gradient(70% 60% at 50% 46%,#0b1526 0%,#060d1a 55%,#03070f 100%);opacity:0;pointer-events:none}
+.cr-world{position:absolute;inset:0;transform-origin:50% 42%;transform:scale(1.08)}
+.cr-world>*{position:absolute}
+.cr-dots{inset:0;width:100%;height:100%;z-index:0}
+
+/* light: a conic key light from upper left, a cool rim from upper right, two planes of haze */
+.cr-beam{inset:0;pointer-events:none;z-index:3;transform-origin:50% 0}
+.cr-key{background:conic-gradient(from 128deg at 30% -6%,rgba(255,214,160,0) 0deg,rgba(255,214,160,.2) 12deg,rgba(255,206,150,.28) 22deg,rgba(255,214,160,.1) 34deg,rgba(255,214,160,0) 46deg);
+  -webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 92%);mask-image:linear-gradient(to bottom,#000 30%,transparent 92%)}
+.cr-rim{background:conic-gradient(from 212deg at 72% -6%,rgba(150,176,222,0) 0deg,rgba(150,176,222,.13) 9deg,rgba(170,190,230,.2) 16deg,rgba(150,176,222,0) 30deg);
+  -webkit-mask-image:linear-gradient(to bottom,#000 20%,transparent 85%);mask-image:linear-gradient(to bottom,#000 20%,transparent 85%)}
+.cr-haze{inset:-12% -24%;pointer-events:none;z-index:4;animation:crfloat 26s ease-in-out infinite alternate}
+.cr-h1{background:radial-gradient(38% 30% at 32% 58%,rgba(130,150,190,.11),transparent 70%),radial-gradient(30% 26% at 70% 72%,rgba(255,190,130,.08),transparent 70%)}
+.cr-h2{background:radial-gradient(46% 24% at 58% 46%,rgba(255,206,160,.07),transparent 72%),radial-gradient(34% 30% at 24% 84%,rgba(120,140,185,.09),transparent 70%);animation-duration:33s;animation-direction:alternate-reverse}
+@keyframes crfloat{from{translate:-2.5% 0}to{translate:2.5% -1.5%}}
+
+/* the niche: a pointed arch, echoing the arches on the tower's crown. The slot inside it is empty. */
+.cr-niche{z-index:2;left:50%;top:max(14svh,84px);width:var(--cw);height:var(--cn);margin-inline-start:calc(var(--cw)/-2)}
+html[dir=rtl] .cr-niche{left:auto;right:50%;margin-inline-start:0;margin-inline-end:calc(var(--cw)/-2)}
+.cr-arch{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cr-slot{position:absolute;left:17%;width:66%;aspect-ratio:3/4;bottom:13%}
+.cr-pool{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 20% at 50% 98%,rgba(255,196,130,.34),rgba(255,196,130,0) 74%),radial-gradient(90% 70% at 50% 100%,rgba(255,206,150,.12),rgba(255,206,150,0) 72%)}
+.cr-plinth{position:absolute;left:-5%;right:-5%;bottom:0;height:14%}
+.cr-top{position:absolute;inset:0 0 auto;height:100%;background:linear-gradient(to bottom,#141e30,#080d17 42%,#04070d);box-shadow:inset 0 1px 0 rgba(255,222,180,.55),inset 0 14px 22px -14px rgba(255,200,140,.28),0 20px 40px -10px rgba(0,0,0,.8)}
+.cr-ring{position:absolute;left:-14%;right:-14%;bottom:-26px;height:56px;background:radial-gradient(closest-side,rgba(255,186,110,.42),rgba(255,186,110,.12) 55%,transparent 75%)}
+.cr-portrait,.cr-pl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cr-slotcap{position:absolute;inset-inline:0;top:calc(100% + 16px);text-align:center;font-size:12.5px;color:var(--muted)}
+.cr-review{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;font-size:12.5px;line-height:1.5;color:var(--amber);border:1px dashed rgba(255,179,92,.55);background:rgba(0,0,0,.35)}
+
+/* the ruler: the real height, 414 m, as one thin line */
+.cr-ruler{position:absolute;z-index:5;inset-inline-start:clamp(18px,5vw,84px);top:13svh;height:58svh;width:48px;pointer-events:none}
+.cr-rl{position:absolute;inset-block:0;inset-inline-start:0;width:1px;background:rgba(147,160,182,.28)}
+.cr-rl i{position:absolute;inset:0;background:linear-gradient(to top,rgba(255,179,92,.35),var(--amber));transform-origin:50% 100%}
+.cr-t{position:absolute;inset-inline-start:0;bottom:calc(var(--y)*100%);width:9px;height:1px;background:rgba(147,160,182,.55)}
+.cr-rv{position:absolute;inset-inline-start:-1px;top:-2.1em;font-family:var(--fd);font-weight:300;font-size:21px;line-height:1;color:var(--ink);white-space:nowrap;font-variant-numeric:lining-nums}
+.cr-rl::after{content:"";position:absolute;top:-3px;inset-inline-start:-3px;width:7px;height:7px;border-radius:50%;background:#FFF2DE;box-shadow:0 0 14px 3px rgba(255,179,92,.7)}
+/* the crown, as a fine line drawing traced from the crown photograph */
+.cr-crown{z-index:1;position:absolute;inset-inline-end:clamp(12px,5vw,100px);top:12svh;height:50svh;width:auto;aspect-ratio:711/660;color:#d9b98c;opacity:.5;pointer-events:none;overflow:visible}
+.cr-crown path{stroke-dasharray:1;stroke-dashoffset:0}
+@keyframes crdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* the credits */
+.cr-credits{position:absolute;z-index:8;inset-inline:0;bottom:clamp(30px,7.5svh,84px);text-align:center;padding-inline:var(--pad);pointer-events:none}
+.cr-credits p,.cr-credits h2{margin:0}
+.cr-l1{font:400 clamp(11px,1.05vw,14px)/1.4 var(--fb);letter-spacing:.46em;padding-inline-start:.46em;color:var(--muted)}
+.cr-l2{margin-top:clamp(10px,2svh,20px)!important;font-family:var(--fd);font-weight:300;font-size:clamp(34px,6.2vw,104px);line-height:1.04;letter-spacing:.13em;padding-inline-start:.13em;color:var(--ink);font-optical-sizing:auto}
+.cr-l3{margin-top:clamp(12px,2.4svh,24px)!important;font:300 clamp(12px,1.15vw,16px)/1.5 var(--fb);letter-spacing:.16em;padding-inline-start:.16em;color:var(--ink2)}
+.cc,.cw{display:inline-block}
+.cs{display:inline-block;width:.34em}
+
+/* live scrubbing: initial states are set here, values by creator.js */
+html.js:not(.calm) .creator.live .cr-tone{opacity:1}
+html.js:not(.calm) .creator.live :is(.cr-beam,.cr-haze,.cr-niche,.cr-ruler,.cr-crown,.cr-l1,.cr-l3,.cr-dots){opacity:0}
+html.js:not(.calm) .creator.live :is(.cc,.cw){opacity:0}
+html.js:not(.calm) .creator.live .cr-rl i{transform:scaleY(0)}
+html.js:not(.calm) .creator.live .cr-crown path{stroke-dashoffset:1}
+html.js:not(.calm) .creator.live.draw .cr-crown path{animation:crdraw 3.6s cubic-bezier(.45,.05,.2,1) forwards}
+html.js:not(.calm) .creator.live .cr-rv{opacity:0}
+html.calm .cr-haze{animation:none}
+html.calm .cr-world{transform:scale(1.04)}
+
+@media (max-width:760px){
+  .creator{--cn:min(42svh,480px)}
+  .cr-niche{top:max(13svh,86px)}
+  .cr-ruler{top:12svh;height:54svh;inset-inline-start:14px}
+  .cr-rv{font-size:17px}
+  .cr-crown{display:none}
+  .cr-l1{letter-spacing:.3em;padding-inline-start:.3em}
+  .cr-l2{letter-spacing:.07em;padding-inline-start:.07em;font-size:clamp(24px,7.2vw,56px);white-space:nowrap}
+  .cr-l3{letter-spacing:.05em;padding-inline-start:.05em;font-size:11.5px;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.cr-haze{animation:none}}

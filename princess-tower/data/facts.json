@@ -1,0 +1,210 @@
+{
+  "facts": [
+    {
+      "id": "height",
+      "label": "Height to the tip",
+      "value": "414",
+      "unit": "m",
+      "source": "CTBUH Skyscraper Center",
+      "sourceUrl": "https://www.skyscrapercenter.com/building/princess-tower/206",
+      "note": "To the tip of the spire. CTBUH and Guinness list 413.4 m as the architectural height."
+    },
+    {
+      "id": "floors",
+      "label": "Floors above ground",
+      "value": "101",
+      "unit": "",
+      "source": "CTBUH Skyscraper Center",
+      "sourceUrl": "https://www.skyscrapercenter.com/building/princess-tower/206",
+      "note": ""
+    },
+    {
+      "id": "basement",
+      "label": "Basement levels",
+      "value": "6",
+      "unit": "",
+      "source": "CTBUH Skyscraper Center",
+      "sourceUrl": "https://www.skyscrapercenter.com/building/princess-tower/206",
+      "note": ""
+    },
+    {
+      "id": "apartments",
+      "label": "Apartments",
+      "value": "763",
+      "unit": "",
+      "source": "Eng. Adnan Saffarini Office, project page",
+      "sourceUrl": "https://www.saffarinidxb.com/en/projects/details.aspx?projectid=6",
+      "note": "According to the architect."
+    },
+    {
+      "id": "occupied",
+      "label": "Highest occupied floor",
+      "value": "356.9",
+      "unit": "m",
+      "source": "CTBUH Skyscraper Center",
+      "sourceUrl": "https://www.skyscrapercenter.com/building/princess-tower/206",
+      "note": "Height above ground."
+    },
+    {
+      "id": "completed",
+      "label": "Completed",
+      "value": "2012",
+      "unit": "",
+      "source": "CTBUH Skyscraper Center",
+      "sourceUrl": "https://www.skyscrapercenter.com/building/princess-tower/206",
+      "note": "At completion it was the tallest all-residential tower in the world."
+    },
+    {
+      "id": "area-kone",
+      "label": "Building area, KONE figure",
+      "value": "170,000",
+      "unit": "m²",
+      "source": "KONE, Princess Tower reference",
+      "sourceUrl": "https://www.kone.in/news-and-references/references/princess-tower.aspx",
+      "note": "About 170,000 m². The Skyscraper Museum gives a different figure, shown next."
+    },
+    {
+      "id": "area-sm",
+      "label": "Building area, Skyscraper Museum figure",
+      "value": "171,175",
+      "unit": "m²",
+      "source": "The Skyscraper Museum, Princess Tower",
+      "sourceUrl": "https://www.skyscraper.org/supertall/building/princess-tower/",
+      "note": "Listed as gross floor area."
+    },
+    {
+      "id": "architect",
+      "label": "Architect",
+      "value": "Eng. Adnan Saffarini Office",
+      "unit": "",
+      "kind": "text",
+      "source": "KONE, Princess Tower reference",
+      "sourceUrl": "https://www.kone.in/news-and-references/references/princess-tower.aspx",
+      "note": ""
+    },
+    {
+      "id": "developer",
+      "label": "Developer",
+      "value": "Tameer Holding Investment LLC",
+      "unit": "",
+      "kind": "text",
+      "source": "KONE, Princess Tower reference",
+      "sourceUrl": "https://www.kone.in/news-and-references/references/princess-tower.aspx",
+      "note": "The Skyscraper Museum lists it as Tameer Holding Investment Gemstone Development."
+    }
+  ],
+  "timeline": [
+    {
+      "id": "proposed",
+      "year": "2005",
+      "label": "Proposed",
+      "source": "CTBUH Skyscraper Center",
+      "sourceUrl": "https://www.skyscrapercenter.com/building/princess-tower/206"
+    },
+    {
+      "id": "began",
+      "year": "2006",
+      "label": "Construction began",
+      "source": "The Skyscraper Museum, Princess Tower",
+      "sourceUrl": "https://www.skyscraper.org/supertall/building/princess-tower/"
+    },
+    {
+      "id": "done",
+      "year": "2012",
+      "label": "Completed",
+      "source": "CTBUH Skyscraper Center",
+      "sourceUrl": "https://www.skyscrapercenter.com/building/princess-tower/206"
+    }
+  ],
+  "sources": [
+    {
+      "id": "architect",
+      "name": "Eng. Adnan Saffarini Office, project page",
+      "url": "https://www.saffarinidxb.com/en/projects/details.aspx?projectid=6",
+      "use": "Apartment count."
+    },
+    {
+      "id": "kone",
+      "name": "KONE, Princess Tower reference",
+      "url": "https://www.kone.in/news-and-references/references/princess-tower.aspx",
+      "use": "Building area of 170,000 m²."
+    },
+    {
+      "id": "museum",
+      "name": "The Skyscraper Museum, Princess Tower",
+      "url": "https://www.skyscraper.org/supertall/building/princess-tower/",
+      "use": "Building area of 171,175 m², architect and developer, start of construction."
+    },
+    {
+      "id": "ctbuh",
+      "name": "CTBUH Skyscraper Center, Princess Tower",
+      "url": "https://www.skyscrapercenter.com/building/princess-tower/206",
+      "use": "Height, floors, highest occupied floor, completion and proposal years, and the address."
+    },
+    {
+      "id": "wiki",
+      "name": "Wikipedia, Princess Tower",
+      "url": "https://en.wikipedia.org/wiki/Princess_Tower",
+      "use": "The years 2012 to 2015 as the tallest residential building in the world."
+    },
+    {
+      "id": "archnet",
+      "name": "Archnet, Dubai Marina",
+      "url": "https://archnet.org/sites/6694",
+      "use": "The 3 km shoreline and the planners of Dubai Marina."
+    },
+    {
+      "id": "geo",
+      "name": "latlong.net, Princess Tower",
+      "url": "https://www.latlong.net/place/princess-tower-dubai-marina-dubai-united-arab-emirates-22819.html",
+      "use": "Approximate coordinates of the tower."
+    }
+  ],
+  "claim": {
+    "id": "tallest",
+    "source": "Wikipedia, Princess Tower",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Princess_Tower"
+  },
+  "location": [
+    {
+      "id": "address",
+      "label": "Address",
+      "value": "Al Sufouh Road, Dubai Marina",
+      "source": "CTBUH Skyscraper Center",
+      "sourceUrl": "https://www.skyscrapercenter.com/building/princess-tower/206",
+      "note": ""
+    },
+    {
+      "id": "coords",
+      "label": "Coordinates",
+      "value": "25.089° N, 55.147° E",
+      "source": "Map geocoder, latlong.net",
+      "sourceUrl": "https://www.latlong.net/place/princess-tower-dubai-marina-dubai-united-arab-emirates-22819.html",
+      "note": "Approximate. Taken from a public map geocoder and not surveyed."
+    },
+    {
+      "id": "district",
+      "label": "District",
+      "value": "A planned waterfront district on about 3 km of the Persian Gulf shoreline",
+      "source": "Archnet, Aga Khan Trust for Culture",
+      "sourceUrl": "https://archnet.org/sites/6694",
+      "note": "Archnet calls the water the Arabian Gulf."
+    },
+    {
+      "id": "planners",
+      "label": "Planners",
+      "value": "Emaar Properties and HOK",
+      "source": "Archnet, Aga Khan Trust for Culture",
+      "sourceUrl": "https://archnet.org/sites/6694",
+      "note": "Archnet lists both as architect and planner of Dubai Marina."
+    },
+    {
+      "id": "cluster",
+      "label": "Neighbours",
+      "value": "One of several supertall towers in the Marina",
+      "source": "The Skyscraper Museum, Princess Tower",
+      "sourceUrl": "https://skyscraper.org/supertall/?p=4997",
+      "note": ""
+    }
+  ]
+}

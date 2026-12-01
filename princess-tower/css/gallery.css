@@ -1,0 +1,96 @@
+/* Photograph gallery: a pinned, scroll-driven 3D carousel. Each plate is a shadow box: a frame in front, layers of the
+   real photograph recessed behind it, moving at different rates inside one CSS perspective.
+   Motion is transform and opacity only. Layers, tilt and sheen switch off in lite mode and for reduced motion. */
+.gallery{--bz:#04080F;--persp:1400px;position:relative;background:var(--night)}
+.gal-pin{position:relative;height:calc(100vh + 5*78vh);height:calc(100svh + 5*78svh)}
+.gs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(70% 60% at 50% 46%,#0b1526 0%,#060d1a 55%,#03070f 100%);outline-offset:-4px}
+.gs-head{position:absolute;z-index:6;text-shadow:0 1px 18px rgba(0,0,0,.9);inset-inline-start:var(--pad);top:clamp(72px,11vh,110px);max-width:min(30ch,38vw);pointer-events:none}
+.gs-h{margin:0;font-family:var(--fd);font-weight:300;font-size:clamp(30px,3.4vw,54px);line-height:1.05;letter-spacing:-.014em}
+.gs-lead{margin:14px 0 0;max-width:24ch;font-size:15px;line-height:1.55;color:var(--muted)}
+.gs-view{position:absolute;inset:0;perspective:var(--persp);perspective-origin:50% 44%;touch-action:pan-y}
+
+/* a plate */
+.gp{--H:min(64vh,calc(var(--nh)*.86px),calc(78vw / var(--arn)));--H:min(64svh,calc(var(--nh)*.86px),calc(78vw / var(--arn)));--W:calc(var(--H)*var(--arn));
+  position:absolute;left:50%;top:45%;width:var(--W);height:var(--H);margin:calc(var(--H)/-2) 0 0 calc(var(--W)/-2);margin-inline-start:calc(var(--W)/-2);margin:calc(var(--H)/-2) 0 0 calc(var(--W)/-2);
+  transform-style:preserve-3d;visibility:hidden;will-change:transform}
+html[dir=rtl] .gp{left:auto;right:50%;margin:calc(var(--H)/-2) calc(var(--W)/-2) 0 0}
+.gp.v{visibility:visible}
+.gp-3d{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.gp-open{position:absolute;inset:0;display:block;background:#000;cursor:zoom-in}
+.gp-flat{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+.gp figcaption{visibility:visible;position:absolute;inset-inline:0;top:100%;margin-top:clamp(24px,4.4vh,40px);display:grid;gap:3px;justify-items:center;text-align:center;opacity:0;transition:opacity .35s ease}
+.gp figcaption .tag{margin-bottom:6px;justify-self:center}
+.gp.on figcaption{opacity:1}
+
+/* shadow box: only in full mode */
+.gl,.gp-bz,.gp-shade,.gp-fx,.gp-drop{display:none}
+.gs.g3d .gl,.gs.g3d .gp-bz,.gs.g3d .gp-shade,.gs.g3d .gp-fx,.gs.g3d .gp-drop{display:block}
+.gs.g3d .gp-flat{display:none}
+.gs.g3d .gp-open{background:transparent;transform:translate3d(0,0,170px) scale(calc(1 - var(--zk,1)*.1214));z-index:3}
+.gl{position:absolute;inset:0;backface-visibility:hidden;pointer-events:none}
+.gl img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
+.gl-sh{opacity:1}
+/* layered, soft shadow on the floor behind the plate: stacked box-shadows on one static element */
+.gp-drop{position:absolute;inset:0;transform:translate3d(0,0,-190px) scale(calc(1 + var(--zk,1)*.1357));background:#000;
+  box-shadow:0 28px 60px -18px rgba(0,0,0,.75),0 60px 120px -30px rgba(0,0,0,.6),0 120px 200px -60px rgba(0,0,0,.45),0 0 0 1px rgba(237,230,218,.04)}
+/* the frame in front: a dark bezel with a lit hairline and an inner shadow, the layers sit recessed behind it */
+.gp-bz{position:absolute;inset:0;pointer-events:none;transform:translate3d(0,0,150px) scale(calc(1 - var(--zk,1)*.1071));
+  box-shadow:0 0 0 clamp(9px,1.5vw,22px) var(--bz),0 0 0 calc(clamp(9px,1.5vw,22px) + 1px) rgba(237,230,218,.13),inset 0 0 0 1px rgba(237,230,218,.14),inset 0 0 46px 6px rgba(0,0,0,.7)}
+.gp-shade{position:absolute;inset:-5% ;pointer-events:none;transform:translate3d(0,0,160px) scale(calc(1 - var(--zk,1)*.1143));background:#02050B;opacity:0}
+.gp-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;transform:translate3d(0,0,120px) scale(calc(1 - var(--zk,1)*.0857))}
+.gp-grade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(3,7,15,.34),rgba(3,7,15,0) 22%,rgba(3,7,15,0) 70%,rgba(3,7,15,.42));opacity:1}
+.gp-fx::after{content:"";position:absolute;inset:0;background:url("../img/grain.png");opacity:.07}
+.gp-sheen{position:absolute;left:-60%;top:-60%;width:220%;height:220%;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(closest-side,rgba(255,224,176,.2),rgba(255,224,176,.06) 45%,rgba(255,224,176,0) 70%)}
+.gs.g3d .gp-fx{display:block}
+
+/* controls */
+.gs-ctl{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:clamp(20px,4.6vh,44px);display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);white-space:nowrap}
+html[dir=rtl] .gs-ctl{flex-direction:row-reverse}
+.gs-btn{appearance:none;background:none;border:0;width:44px;height:44px;display:grid;place-items:center;color:var(--ink);cursor:pointer;border-radius:50%}
+.gs-btn span{display:block;width:10px;height:10px;border-top:1px solid currentColor;border-left:1px solid currentColor;transform:rotate(-45deg)}
+.gs-next span{transform:rotate(135deg)}
+.gs-btn:hover{color:var(--amber)}
+.gs-btn[disabled]{opacity:.28;cursor:default}
+html[dir=rtl] .gs-prev span{transform:rotate(135deg)}
+html[dir=rtl] .gs-next span{transform:rotate(-45deg)}
+.gs-dots{display:flex;gap:2px}
+.gs-dot{appearance:none;background:none;border:0;width:30px;height:44px;display:grid;place-items:center;cursor:pointer}
+.gs-dot i{display:block;width:20px;height:1px;background:rgba(147,160,182,.5);transform-origin:50% 50%;transition:transform .4s var(--ease),background-color .3s ease}
+.gs-dot:hover i{background:var(--ink)}
+.gs-dot[aria-current=true] i{background:var(--amber);transform:scaleY(3) scaleX(1.25)}
+.gs-n{min-width:5.5ch;text-align:center;font-family:var(--fd);font-size:17px;font-variant-numeric:lining-nums tabular-nums;color:var(--ink2)}
+
+/* tablets: a smaller plate set lower, so the heading and the plate never share space */
+@media (min-width:761px) and (max-width:1100px){
+  .gs-head{top:72px;max-width:calc(100% - 2*var(--pad))}
+  .gs-lead{max-width:40ch}
+  .gp{--H:min(54vh,calc(var(--nh)*.86px),calc(70vw / var(--arn)));--H:min(54svh,calc(var(--nh)*.86px),calc(70vw / var(--arn)));top:52%}
+}
+@media (min-width:761px) and (max-height:820px){
+  .gp{--H:min(46vh,calc(var(--nh)*.86px),calc(70vw / var(--arn)));--H:min(46svh,calc(var(--nh)*.86px),calc(70vw / var(--arn)));top:50%}
+}
+@media (max-width:760px){
+  .gs-head{max-width:calc(100% - 2*var(--pad));top:68px}
+  .gs-lead{display:none}
+  .gp{top:47%}
+  .gs-dot{width:24px}.gs-dot i{width:14px}
+  .gs-ctl{gap:6px}
+}
+
+/* reduced motion: no pinning, no tilt, no layers. Plates cross-fade in place. */
+html.calm .gal-pin{height:auto}
+html.calm .gs{position:relative;height:min(100svh,860px);min-height:560px}
+html.calm .gp{transform:none!important;opacity:0;visibility:visible;transition:opacity .7s ease;pointer-events:none}
+html.calm .gp.on{opacity:1;pointer-events:auto}
+html.calm .gp figcaption{transition:none}
+/* no JavaScript: every plate stacked, all content visible */
+html:not(.js) .gal-pin{height:auto}
+html:not(.js) .gs{position:relative;height:auto;padding:clamp(72px,12vh,140px) var(--pad);display:block}
+html:not(.js) .gs-head{position:static;max-width:none;margin-bottom:40px}
+html:not(.js) .gs-view{position:static;display:grid;gap:clamp(64px,10vh,110px);justify-items:center}
+html:not(.js) .gp{position:relative;left:auto;top:auto;margin:0 0 70px;visibility:visible}
+html:not(.js) .gp figcaption{opacity:1}
+html:not(.js) .gs-ctl{display:none}
+html.calm .gp{--H:min(52svh,calc(var(--nh)*.86px),calc(78vw / var(--arn)))}
+html.calm .gp{top:44%}

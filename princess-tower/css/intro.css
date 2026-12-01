@@ -1,0 +1,91 @@
+/* Intro (from intro-b2, behavior unchanged). Placeholder .next styles removed. */
+:root{--ink:#EDE6DA;--muted:#93A0B6;--night:#060D1A;--amber:#FFB35C}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font-family:'Jost',system-ui,sans-serif}
+html.locked,html.locked body{overflow:hidden;height:100%}
+
+.hero{position:relative;height:380vh;height:380svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+
+/* Three photographs, one per beat. Colour grading is baked into the image files,
+   so the browser only moves layers with transforms and fades opacity. */
+.lay{position:absolute;inset:0;opacity:0}
+.bd{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;opacity:.55}
+.frame{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,calc(100vh*.752));width:min(100vw,calc(100svh*.752));transform:translateX(-50%);overflow:hidden}
+.frame.crown{width:min(100vw,calc(100vh*.75));width:min(100vw,calc(100svh*.75))}
+.frame.marina{width:min(100vw,calc(100vh*.722));width:min(100vw,calc(100svh*.722))}
+@media (min-aspect-ratio:3/4){
+  .frame{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
+}
+.cam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* beat 1: a black curtain with a soft lower edge rises off the night photograph.
+   Lit windows come on a beat behind it, row by row, in two passes (bright, then dim),
+   with a soft glow around the bright ones. */
+.curtain{position:absolute;left:0;right:0;top:-135%;height:135%;will-change:transform;
+  background:linear-gradient(to bottom,#000 0,#000 72%,rgba(0,0,0,.93) 78%,rgba(0,0,0,.76) 84%,rgba(0,0,0,.5) 90%,rgba(0,0,0,.22) 95%,rgba(0,0,0,0) 100%)}
+.wclip{position:absolute;left:0;right:0;top:0;height:100%;overflow:hidden;will-change:transform;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 56px);mask-image:linear-gradient(to bottom,transparent 0,#000 56px)}
+.wclip .ph{will-change:transform}
+.winb{opacity:.8}
+.win2{opacity:1}
+
+/* the light itself: a fine line, a wide anamorphic flare, a warm band below it */
+.plane{position:absolute;left:0;right:0;top:0;height:2px;opacity:0;will-change:transform,opacity;pointer-events:none}
+.plane::before{content:"";position:absolute;left:6%;right:6%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,200,140,.85) 20%,#FFF2DE 50%,rgba(255,200,140,.85) 80%,transparent)}
+.plane::after{content:"";position:absolute;left:50%;top:-38px;width:min(78vw,1100px);height:76px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(255,196,130,.34),rgba(255,170,90,.1) 42%,transparent 72%)}
+.plane i{position:absolute;left:50%;top:0;width:min(90vw,1300px);height:150px;transform:translateX(-50%);background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,176,96,.20),rgba(255,176,96,.07) 55%,transparent 100%)}
+.focus{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 30% 72% at 50% 42%,transparent 0,rgba(0,0,0,.35) 55%,rgba(0,0,0,.88) 100%)}
+.mist{position:absolute;left:-15%;right:-15%;bottom:-4%;height:48%;opacity:0;pointer-events:none;
+  background:radial-gradient(60% 70% at 32% 100%,rgba(80,110,170,.30),transparent 70%),radial-gradient(55% 60% at 74% 100%,rgba(80,110,170,.22),transparent 70%);
+  animation:drift 46s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-4%,0,0)}to{transform:translate3d(4%,0,0)}}
+
+/* beat 2: the crown is the highlight. A warm rim light, a slow sweep across the ribs,
+   and one point of light that climbs the spire and stays at the tip. */
+.rim{position:absolute;inset:0;pointer-events:none;opacity:.45;background:radial-gradient(circle at 70% 37%,rgba(255,170,90,.36),transparent 36%)}
+.sweepL{position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;opacity:0;will-change:transform,opacity;mix-blend-mode:overlay;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,196,130,.55) 50%,transparent 70%)}
+.glint{position:absolute;left:52%;top:5.5%;width:0;height:0;opacity:0;will-change:transform,opacity;pointer-events:none}
+.glint::before{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,rgba(255,238,206,.95) 0,rgba(255,196,128,.4) 26%,transparent 62%)}
+.glint::after{content:"";position:absolute;left:-.5px;top:-52px;width:1px;height:104px;background:linear-gradient(to bottom,transparent,rgba(255,226,180,.7),transparent)}
+
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(125% 95% at 50% 45%,transparent 40%,rgba(0,0,0,.72) 100%)}
+.foot-shade{position:absolute;left:0;right:0;bottom:0;height:58%;pointer-events:none;background:linear-gradient(to top,rgba(2,6,14,.92),rgba(2,6,14,.5) 50%,transparent);opacity:0}
+.shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.grain{position:absolute;inset:-60px;pointer-events:none;opacity:.10;background-image:url("../img/grain.png");animation:grain .8s steps(5) infinite}
+@keyframes grain{0%{transform:translate3d(0,0,0)}20%{transform:translate3d(-18px,12px,0)}40%{transform:translate3d(14px,-20px,0)}60%{transform:translate3d(-10px,-8px,0)}80%{transform:translate3d(20px,16px,0)}100%{transform:translate3d(0,0,0)}}
+
+/* title: geometric sans, wide tracking, set low and to the left like a title card.
+   It is revealed by a soft left-to-right wipe, as if the same light passed over it. */
+.title{position:absolute;left:clamp(22px,5.5vw,96px);right:4vw;bottom:clamp(64px,13vh,170px);margin:0;font-weight:300;text-transform:uppercase;
+  font-size:clamp(30px,5.8vw,94px);line-height:1.08;letter-spacing:.3em;will-change:transform,opacity;opacity:0;--m:-14;
+  -webkit-mask-image:linear-gradient(to right,#000 calc(var(--m)*1%),transparent calc(var(--m)*1% + 14%));
+  mask-image:linear-gradient(to right,#000 calc(var(--m)*1%),transparent calc(var(--m)*1% + 14%))}
+.title .ln{display:block}
+@media (min-width:760px){.title .ln{display:inline}.title .ln+.ln::before{content:" "}}
+.sub{position:absolute;left:clamp(22px,5.5vw,96px);bottom:clamp(40px,8vh,110px);margin:0;font-size:clamp(13px,1.1vw,15px);font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);opacity:0}
+.cue{position:absolute;right:clamp(22px,4vw,64px);bottom:clamp(64px,13vh,170px);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:0;writing-mode:vertical-rl}
+.cue i{display:block;width:1px;height:40px;background:linear-gradient(to bottom,var(--muted),transparent)}
+
+.brand{position:absolute;left:clamp(18px,3vw,44px);top:clamp(16px,2.6vh,34px);font-size:13px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;opacity:0}
+.cap{position:absolute;left:clamp(22px,5.5vw,96px);bottom:clamp(14px,2.4vh,30px);max-width:44ch;font-size:12px;line-height:1.45;color:var(--muted);opacity:0;transition:opacity .4s ease;text-shadow:0 1px 10px rgba(0,0,0,.85)}
+.skip{position:absolute;right:clamp(14px,2.6vw,40px);top:clamp(12px,2.4vh,30px);z-index:5;appearance:none;background:none;border:0;padding:10px 6px;color:var(--ink);font:400 13px 'Jost',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;opacity:.78}
+.skip:hover{opacity:1}
+.skip:focus-visible,.replay:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.replay{position:absolute;right:clamp(14px,2.6vw,40px);bottom:clamp(14px,2.4vh,30px);appearance:none;background:none;border:0;padding:8px 4px;color:var(--muted);font:400 12px 'Jost',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none}
+.dip{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9;transition:opacity .28s ease}
+.dip.on{opacity:1}
+
+/* phones and weaker devices: drop the optional layers, keep the story */
+.lite .winb,.lite .sweepL,.lite .mist,.lite .plane::after{display:none}
+.lite .grain{animation:none}
+.rm .hero{height:100vh;height:100svh}
+.rm .stage{position:relative}
+.rm .grain,.rm .mist{animation:none}
+.rm .skip{display:none}
+@media (prefers-reduced-motion:reduce){.grain,.mist{animation:none}}
+html:not(.js) #L2{opacity:.74}
+html:not(.js) .title{opacity:1;-webkit-mask-image:none;mask-image:none}
+html:not(.js) .skip,html:not(.js) .cue{display:none}
